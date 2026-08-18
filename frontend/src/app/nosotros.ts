@@ -29,8 +29,8 @@ export class Nosotros {
   }
 
   team: TeamMember[] = [
-    { name: 'Nombre Apellido', role: 'Fundador · Desarrollo', initials: 'NA' },
-    { name: 'Nombre Apellido', role: 'Diseño · Producto', initials: 'NA' },
-    { name: 'Nombre Apellido', role: 'Desarrollo · Infraestructura', initials: 'NA' }
+    { name: 'Juan', role: 'Fundador · Desarrollo', initials: 'JU' },
+    { name: 'Esteban', role: 'Co-fundador · Desarrollo', initials: 'ES' },
+    { name: 'Jose', role: 'Co-fundador · Desarrollo', initials: 'JO' }
   ];
 }

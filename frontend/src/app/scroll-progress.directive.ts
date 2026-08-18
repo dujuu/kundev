@@ -1,4 +1,5 @@
-import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { Directive, ElementRef, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 /**
  * Publishes how far the host has travelled through the viewport as `--scroll-progress`,
@@ -17,6 +18,7 @@ import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core'
 })
 export class ScrollProgressDirective implements OnInit, OnDestroy {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private ticking = false;
   private listening = false;
@@ -39,6 +41,12 @@ export class ScrollProgressDirective implements OnInit, OnDestroy {
   };
 
   ngOnInit(): void {
+    // Sin navegador no hay scroll que seguir: durante el prerenderizado la
+    // sección se sirve con su estado inicial y la escena arranca al hidratar.
+    if (!this.isBrowser) {
+      return;
+    }
+
     if (typeof IntersectionObserver === 'undefined') {
       this.startListening();
       return;

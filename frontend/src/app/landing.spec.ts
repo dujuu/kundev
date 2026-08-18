@@ -14,6 +14,6 @@ describe('Landing', () => {
     const fixture = TestBed.createComponent(Landing);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Soluciones digitales de alto nivel');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Software a medida para pymes');
   });
 });
