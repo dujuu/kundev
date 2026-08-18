@@ -26,13 +26,16 @@
     0 20px 48px rgba(120, 70, 30, 0.12);
 }
 
+/* Cuadrado de radio sutil, no círculo: un círculo anuncia un rostro y, mientras
+   no haya fotografías del equipo, se leería como un espacio vacío. Con esta
+   forma el monograma se lee como marca y la sección queda completa. El relleno
+   navy solo se ve en el monograma; cuando exista `photo`, la imagen lo cubre. */
 .team-avatar {
   width: 128px;
   height: 128px;
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: var(--color-sand);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-navy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,9 +52,9 @@
 .team-avatar-initials {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.75rem;
-  letter-spacing: -0.02em;
-  color: var(--color-accent);
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  color: var(--color-sand);
 }
 
 .team-name {
