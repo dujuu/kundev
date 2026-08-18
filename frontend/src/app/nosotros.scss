@@ -20,6 +20,28 @@
   margin: 0 auto;
 }
 
+/* Compromiso verificable, no adjetivo: un plazo concreto convence donde
+   "somos rápidos" no dice nada. Va solo, y no dentro del párrafo, porque
+   una promesa medible se sostiene mejor cuando se lee aparte. */
+.nosotros-commitment {
+  margin: 1.75rem auto 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.nosotros-commitment::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 0 auto 1.25rem;
+  background-color: var(--color-accent);
+  opacity: 0.5;
+}
+
 /* Team */
 .team-header {
   text-align: center;
