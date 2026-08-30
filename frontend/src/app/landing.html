@@ -1,12 +1,13 @@
 <header class="site-header" [class.is-scrolled]="scrolled()">
   <div class="container flex-headers">
     <div class="logo-area">
-      <img class="logo-image" src="/logo.svg" alt="KunDev logo">
+      <img class="logo-image" src="/logo-kuntur.png" width="256" height="124" alt="KunDev logo">
       <span class="logo">KunDev</span>
     </div>
     <nav class="main-nav">
       <a href="#soluciones">Soluciones</a>
-      <a href="#vision">Visión</a>
+      <a href="#vision">Origen</a>
+      <a routerLink="/manifiesto">Manifiesto</a>
       <a href="#contacto" class="btn-primary" appRipple>Iniciar proyecto</a>
     </nav>
 
@@ -25,7 +26,8 @@
 
   <nav id="mobile-menu" class="mobile-nav" [class.is-open]="menuOpen()">
     <a href="#soluciones" (click)="closeMenu()">Soluciones</a>
-    <a href="#vision" (click)="closeMenu()">Visión</a>
+    <a href="#vision" (click)="closeMenu()">Origen</a>
+    <a routerLink="/manifiesto" (click)="closeMenu()">Manifiesto</a>
     <a href="#contacto" class="btn-primary" (click)="closeMenu()" appRipple>Iniciar proyecto</a>
   </nav>
 </header>
@@ -137,7 +139,6 @@
               <circle cx="180" cy="95" r="4.5" class="visual-node visual-node-accent"/>
             </svg>
           </div>
-          <span class="service-num">01</span>
           <h3>Plataformas Web</h3>
           <p>Experiencias digitales rápidas y optimizadas, diseñadas para transmitir el nivel real de su organización.</p>
         </div>
@@ -159,7 +160,6 @@
               <line x1="143" y1="103" x2="161" y2="103" class="visual-line-thin"/>
             </svg>
           </div>
-          <span class="service-num">02</span>
           <h3>Sistemas de Gestión</h3>
           <p>Herramientas a medida para automatizar operaciones, tener control total y reducir la carga administrativa.</p>
         </div>
@@ -175,7 +175,6 @@
               <circle cx="150" cy="75" r="4.5" class="visual-node visual-node-accent"/>
             </svg>
           </div>
-          <span class="service-num">03</span>
           <h3>Aplicaciones Móviles</h3>
           <p>Desarrollo nativo e híbrido para conectar directamente con sus clientes con una experiencia fluida.</p>
         </div>
@@ -268,7 +267,13 @@
         <ol class="process-steps">
           <li class="process-step" appReveal>
             <div class="process-text">
-              <span class="process-badge">01</span>
+              <span class="process-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 34">
+                  <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+                  <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+                  <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+                </svg>
+              </span>
               <h3>Conversamos</h3>
               <p>Entendemos su operación, dónde están los cuellos de botella y a dónde desea llegar.</p>
             </div>
@@ -302,14 +307,26 @@
               </div>
             </div>
             <div class="process-text">
-              <span class="process-badge">02</span>
+              <span class="process-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 34">
+                  <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+                  <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+                  <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+                </svg>
+              </span>
               <h3>Diseñamos y construimos</h3>
               <p>Prototipamos rápido y desarrollamos la solución a medida, iterando junto a usted en cada paso.</p>
             </div>
           </li>
           <li class="process-step" appReveal>
             <div class="process-text">
-              <span class="process-badge">03</span>
+              <span class="process-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 34">
+                  <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+                  <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+                  <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+                </svg>
+              </span>
               <h3>Lanzamos y acompañamos</h3>
               <p>Ponemos en marcha, medimos resultados y seguimos mejorando el producto en el tiempo.</p>
             </div>
@@ -437,7 +454,7 @@
   <div class="container footer-grid">
     <div class="footer-brand">
       <div class="footer-logo-area">
-        <img class="footer-logo" src="/logo.svg" alt="KunDev logo">
+        <img class="footer-logo" src="/logo-kuntur.png" width="256" height="124" alt="KunDev logo">
         <span class="footer-wordmark">KunDev</span>
       </div>
       <p class="footer-tagline">Tecnología con visión.</p>
@@ -447,7 +464,7 @@
       <span class="footer-nav-title">Navegación</span>
       <a href="#soluciones">Soluciones</a>
       <a href="#contacto">Cómo trabajamos</a>
-      <a href="#vision">Visión</a>
+      <a routerLink="/manifiesto">Misión y visión</a>
       <a routerLink="/cotizar">Cotización</a>
     </nav>
 

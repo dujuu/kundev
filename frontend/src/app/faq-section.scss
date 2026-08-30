@@ -41,16 +41,42 @@
   border-left-color: var(--color-accent);
 }
 
-.faq-nav-num {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-lighter);
-  font-variant-numeric: tabular-nums;
+/* El Kuntur hace de guía: en vez de numerar las preguntas, señala en cuál
+   está parado el visitante. */
+.faq-nav-mark {
+  flex: none;
+  width: 1.5rem;
+  align-self: center;
+  line-height: 0;
 }
 
-.faq-nav-item.is-active .faq-nav-num {
-  color: var(--color-accent);
+.faq-nav-mark svg {
+  width: 100%;
+  height: auto;
+  fill: var(--color-accent);
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-nav-item.is-active .faq-nav-mark svg,
+.faq-nav-item:hover .faq-nav-mark svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.faq-nav-item:hover .faq-nav-mark svg {
+  opacity: 0.4;
+}
+
+.faq-nav-item.is-active .faq-nav-mark svg {
+  opacity: 1;
+}
+
+/* La respuesta bajo cada pregunta solo entra en juego en móvil, donde el
+   panel lateral quedaría fuera de pantalla al tocar. */
+.faq-answer {
+  display: none;
 }
 
 .faq-nav-question {
@@ -170,7 +196,57 @@
 }
 
 @media (max-width: 768px) {
-  .faq-panel { grid-template-columns: 1fr; gap: 1.5rem; }
-  .faq-detail { padding: 1.75rem; }
+  .faq-panel { grid-template-columns: 1fr; gap: 0; }
   .faq-footer-note { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+
+  /* El panel lateral desaparece: en una columna obligaba a bajar hasta el
+     final para leer la respuesta de la pregunta recién tocada. */
+  .faq-detail { display: none; }
+
+  .faq-nav li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-nav-item {
+    padding: 1.15rem 0.75rem;
+    border-left: none;
+    border-radius: 0;
+  }
+
+  .faq-nav-item.is-active {
+    background: none;
+  }
+
+  /* `grid-template-rows` de 0fr a 1fr despliega a la altura real del texto
+     sin tener que fijar un máximo a mano. */
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0 0.75rem;
+    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .faq-answer.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-answer-inner {
+    overflow: hidden;
+  }
+
+  .faq-answer-inner p {
+    padding-bottom: 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .faq-answer .faq-detail-tags {
+    padding-bottom: 1.25rem;
+  }
+
+  .faq-aside-link {
+    display: inline-block;
+    padding: 0.5rem 0;
+  }
 }

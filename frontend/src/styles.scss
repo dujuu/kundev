@@ -10,6 +10,7 @@
   --color-accent-dark: #963F23;
   --color-navy: #16324A; /* Night-sky navy, shared with KunDev's Instagram identity */
   --color-navy-light: #24475F;
+  --color-cream: #F6ECDA; /* Crema de los avatares de marca, para sobre navy */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   
@@ -237,7 +238,7 @@ section {
 }
 
 .site-header.is-scrolled .logo-image {
-  width: 40px;
+  width: 54px;
 }
 
 .flex-headers {
@@ -260,7 +261,7 @@ section {
 }
 
 .logo-image {
-  width: 48px;
+  width: 64px; /* ~31px de alto: el cóndor es apaisado, no cuadrado */
   height: auto;
   display: inline-block;
   transition: width 0.3s ease;
@@ -484,7 +485,7 @@ section {
 }
 
 .footer-logo {
-  width: 34px;
+  width: 52px;
   height: auto;
 }
 
@@ -559,6 +560,33 @@ section {
   .mobile-nav { display: flex; }
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; gap: 0.35rem; }
+
+  /* Con el dedo, los enlaces del pie quedaban en 22px de alto: demasiado
+     juntos para acertar. El área táctil sube a unos 40px sin separarlos
+     visualmente de más. */
+  .footer-nav a,
+  .footer-contact a {
+    padding: 0.5rem 0;
+  }
+
+  .footer-nav,
+  .footer-contact {
+    gap: 0;
+  }
+
+  .mobile-nav a {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+
+  /* El CTA del menú se quedaba en 26px de alto pese al relleno. Con altura
+     mínima y centrado propio el área táctil queda garantizada. */
+  .mobile-nav a.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 /* 2rem of gutter each side eats too much of a phone screen */
@@ -570,4 +598,37 @@ section {
   section {
     padding: var(--spacing-lg) 0;
   }
+}
+
+/* --- Manifiesto: animaciones ligadas al desplazamiento -------------------
+   Van aquí y no en `manifiesto.scss` porque el aislamiento de estilos por
+   componente renombra la regla `@keyframes` sin renombrar la referencia que
+   hace `animation`, con lo que la animación quedaría apuntando a un nombre
+   que no existe. En la hoja global ambos nombres coinciden. */
+
+@keyframes manifesto-word-in {
+  from {
+    opacity: 0.16;
+    transform: translateY(0.14em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes manifesto-track-climb {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes manifesto-track-climb-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Vuelo suspendido del Kuntur en el riel del manifiesto. */
+@keyframes manifesto-condor-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }

@@ -58,22 +58,29 @@
   opacity: 0.6;
 }
 
+/* `auto-fit` en vez de un número fijo de columnas: con tres integrantes se
+   reparten en tres, con cuatro en cuatro, y si mañana entra un quinto no hay
+   que volver a tocar esto ni queda nadie solo en una fila. */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2.5rem;
 }
 
 /* Staggered reveal, mismo patrón que .services-grid en landing.scss */
-.team-grid .reveal:nth-child(2) {
-  transition-delay: 0.1s;
+.team-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.team-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+.team-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* En tablet, dos columnas antes de caer a una sola. */
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 }
 
-.team-grid .reveal:nth-child(3) {
-  transition-delay: 0.2s;
+@media (max-width: 560px) {
+  .team-grid { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 768px) {
-  .team-grid { grid-template-columns: 1fr; gap: 2rem; }
   .nosotros-intro-text { font-size: 1rem; }
 }

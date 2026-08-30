@@ -358,21 +358,15 @@
 }
 
 .service-visual,
-.service-num,
 .service-card h3,
 .service-card p {
   position: relative;
 }
 
-.service-num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 0.75rem;
+/* Los servicios no son una secuencia: numerarlos 01-02-03 solo añadía el
+   gesto de plantilla. El título recupera el aire que daba el numeral. */
+.service-card h3 {
+  margin-top: 0.75rem;
 }
 
 .service-visual {
@@ -729,21 +723,20 @@
   order: 1;
 }
 
+/* El paso ya va numerado por el <ol> y por la línea de tiempo; el círculo con
+   el número encima sobraba y era justo lo que daba aire de plantilla. */
 .process-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: 1.5rem;
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  color: var(--color-accent);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  display: block;
+  width: 3rem;
+  margin-bottom: 1.25rem;
+  line-height: 0;
+}
+
+.process-badge svg {
+  width: 100%;
+  height: auto;
+  fill: var(--color-accent);
+  opacity: 0.85;
 }
 
 .process-text h3 {
@@ -1090,9 +1083,15 @@
     gap: 1.75rem;
   }
 
-  .process-step:nth-child(even) .process-text,
+  /* Mismo selector que la regla de escritorio: con `.process-step .process-text`
+     a secas perdía por especificidad contra `:nth-child(even)` y el paso 2
+     seguía mostrando la ilustración antes del título. */
+  .process-step:nth-child(even) .process-text {
+    order: 1;
+  }
+
   .process-step:nth-child(even) .process-visual {
-    order: initial;
+    order: 2;
   }
 
   .process-step:nth-child(even) .process-visual {

@@ -1,0 +1,213 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container flex-headers">
+    <div class="logo-area">
+      <a routerLink="/">
+        <img class="logo-image" src="/logo-kuntur.png" width="256" height="124" alt="KunDev logo">
+      </a>
+      <a routerLink="/" class="logo">KunDev</a>
+    </div>
+    <nav class="main-nav">
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/manifiesto" class="is-active">Manifiesto</a>
+      <a routerLink="/cotizar" class="btn-primary">Iniciar proyecto</a>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      [class.is-open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Abrir menú"
+      aria-controls="mobile-menu"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-nav" [class.is-open]="menuOpen()">
+    <a routerLink="/" (click)="closeMenu()">Inicio</a>
+    <a routerLink="/manifiesto" (click)="closeMenu()">Manifiesto</a>
+    <a routerLink="/cotizar" class="btn-primary" (click)="closeMenu()">Iniciar proyecto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="manifesto-intro" appMouseParallax>
+    <svg class="intro-ridge" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C150,95 300,25 450,65 C600,105 750,45 1000,75" />
+      <path d="M0,140 C150,175 300,110 450,150 C600,190 750,125 1000,160" />
+      <path d="M0,220 C150,250 300,195 450,230 C600,265 750,205 1000,240" />
+      <path d="M0,300 C150,325 300,275 450,305 C600,335 750,280 1000,315" />
+    </svg>
+    <div class="container intro-grid">
+      <div class="intro-main" appReveal>
+        <div class="section-kicker">
+          <span class="section-label">Manifiesto</span>
+          <span class="section-label-line" aria-hidden="true"></span>
+        </div>
+        <h1 class="display-title manifesto-title">Misión<br><em>y visión</em></h1>
+        <p class="manifesto-lead">
+          Dos declaraciones. Una a ras de suelo, sobre lo que hacemos cada día. Otra en altura,
+          sobre dónde queremos llegar.
+        </p>
+      </div>
+
+      <nav class="intro-index" aria-label="Capítulos" appReveal>
+        <a
+          class="index-entry"
+          href="/manifiesto#mision"
+          (click)="scrollToChapter('mision', $event)"
+        >
+          <span class="index-name">Misión</span>
+          <span class="index-gloss">Lo que hacemos cada día</span>
+          <span class="index-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          class="index-entry"
+          href="/manifiesto#vision"
+          (click)="scrollToChapter('vision', $event)"
+        >
+          <span class="index-name">Visión</span>
+          <span class="index-gloss">Hacia dónde vamos</span>
+          <span class="index-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          class="index-entry"
+          href="/manifiesto#pilares"
+          (click)="scrollToChapter('pilares', $event)"
+        >
+          <span class="index-name">Pilares</span>
+          <span class="index-gloss">Sobre qué se sostiene</span>
+          <span class="index-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+    </div>
+    <span class="manifesto-descender" aria-hidden="true"></span>
+  </section>
+
+  @for (chapter of chapters; track chapter.id) {
+    <section class="chapter" [id]="chapter.id">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <div class="chapter-rail-inner">
+            <svg class="chapter-mark" viewBox="0 0 120 34" aria-hidden="true">
+              <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+              <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+              <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+            </svg>
+            <span class="chapter-label">{{ chapter.label }}</span>
+            <span class="chapter-track" aria-hidden="true">
+              <span class="chapter-track-fill"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h2 class="chapter-anchor">
+            @for (word of chapter.anchorWords; track $index; let i = $index) {
+              <span
+                class="anchor-word"
+                [class.is-accent]="i >= chapter.accentFrom"
+                [style.--i]="i"
+              >{{ word }}</span>
+            }
+          </h2>
+
+          @for (paragraph of chapter.paragraphs; track paragraph) {
+            <p class="chapter-para" appReveal>{{ paragraph }}</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if ($first) {
+      <section class="bridge-band" appScrollProgress>
+        <svg class="bridge-dunes bridge-dunes-far" viewBox="0 0 1080 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 300 L0 190 L180 90 L360 200 L540 60 L720 180 L900 100 L1080 210 L1080 300 Z" fill="rgba(255,255,255,0.05)"/>
+        </svg>
+        <svg class="bridge-dunes bridge-dunes-near" viewBox="0 0 1080 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 300 L0 230 L220 150 L420 240 L620 130 L840 230 L1080 160 L1080 300 Z" fill="rgba(255,255,255,0.08)"/>
+        </svg>
+        <svg class="bridge-condor" viewBox="0 0 120 34" aria-hidden="true">
+          <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+          <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+          <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+        </svg>
+        <div class="container bridge-inner" appReveal>
+          <span class="bridge-label">De la misión a la visión</span>
+          <p class="bridge-text">{{ bridge }}</p>
+        </div>
+      </section>
+    }
+  }
+
+  <section id="pilares" class="pillars-section">
+    <div class="container">
+      <div class="section-header" appReveal>
+        <div class="section-kicker">
+          <span class="section-label">Pilares</span>
+          <span class="section-label-line" aria-hidden="true"></span>
+        </div>
+        <h2 class="section-title">Sobre qué se sostiene</h2>
+        <p class="pillars-lead">
+          Cuatro pilares sostienen las dos declaraciones. Esto significa cada uno en la práctica.
+        </p>
+      </div>
+
+      <ol class="pillars-list">
+        @for (pillar of pillars; track pillar.name; let i = $index) {
+          <li class="pillar" appReveal [style.--i]="i">
+            <h3 class="pillar-name">{{ pillar.name }}</h3>
+            <p class="pillar-gloss">{{ pillar.gloss }}</p>
+            <span class="pillar-rule" aria-hidden="true"></span>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <app-cta-section />
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-area">
+        <img class="footer-logo" src="/logo-kuntur.png" width="256" height="124" alt="KunDev logo">
+        <span class="footer-wordmark">KunDev</span>
+      </div>
+      <p class="footer-tagline">Tecnología con visión.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Pie de página">
+      <span class="footer-nav-title">Navegación</span>
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/manifiesto">Manifiesto</a>
+      <a routerLink="/cotizar">Cotización</a>
+    </nav>
+
+    <div class="footer-contact">
+      <span class="footer-nav-title">Contacto</span>
+      <a
+        class="footer-social"
+        href="https://www.instagram.com/kundev.cl"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+        </svg>
+        &#64;kundev.cl
+      </a>
+      <p>Arica, Chile</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ currentYear }} KunDev.</p>
+    <p>Desde Arica al mundo.</p>
+  </div>
+</footer>

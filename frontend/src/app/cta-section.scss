@@ -8,10 +8,16 @@
   /* Overwritten inline by appScrollProgress; this is the pre-hydration default. */
   --scroll-progress: 0.34;
 
-  /* Starts hidden behind the dunes; scrolling down climbs it into the sky.
-     The multiplier outruns the section's own scroll travel so the climb reads
-     clearly on screen, and it settles high well before the section scrolls away. */
-  --sun-set: clamp(-300px, calc(420px - var(--scroll-progress) * 1400px), 420px);
+  /* Arranca escondido tras las dunas y sube al desplazarse hasta -220px, altura
+     a la que el disco queda despejado sobre la cresta de la duna lejana sin
+     despegarse del horizonte.
+
+     El recorrido (1280px) no es a ojo: `--scroll-progress` vale 0.5 justo
+     cuando la sección queda centrada en pantalla, así que se despeja de
+     `420 - 0.5 * recorrido = tope` para que el sol alcance su máximo
+     exactamente en ese punto. Si se cambia el tope hay que recalcularlo:
+     recorrido = 2 * (420 - tope). */
+  --sun-set: clamp(-220px, calc(420px - var(--scroll-progress) * 1280px), 420px);
 
   /* One master light level: 0 = sun hidden and the scene is dark, 1 = sun up and lit. */
   --sun-light: clamp(0, calc(var(--scroll-progress) * 1.95 - 0.34), 1);

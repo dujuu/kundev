@@ -21,11 +21,14 @@
 }
 
 .cot-logo {
-  width: 40px;
+  width: 56px;
   height: auto;
 }
 
 .cot-back {
+  display: inline-block;
+  /* Área táctil cómoda: sin el relleno queda en 22px de alto. */
+  padding: 0.5rem 0;
   font-size: 0.875rem;
   color: var(--color-text-muted);
 }

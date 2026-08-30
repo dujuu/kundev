@@ -4,7 +4,18 @@
   @if (m.photo) {
     <img [src]="m.photo" [alt]="m.name" loading="lazy" />
   } @else {
-    <span class="team-avatar-initials" aria-hidden="true">{{ m.initials }}</span>
+    <svg class="team-avatar-scene" viewBox="0 0 128 128" aria-hidden="true">
+      <path class="team-avatar-horizonte" [attr.d]="horizonte()" />
+      <g class="team-avatar-figura">
+        <rect x="52" y="26" width="24" height="6" />
+        <rect x="46" y="32" width="36" height="26" />
+        <rect x="52" y="58" width="24" height="6" />
+        <rect x="57" y="64" width="14" height="8" />
+        <rect x="42" y="72" width="44" height="6" />
+        <rect x="36" y="78" width="56" height="6" />
+        <rect x="32" y="84" width="64" height="44" />
+      </g>
+    </svg>
   }
 </div>
 

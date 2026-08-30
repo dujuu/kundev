@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Landing } from './landing';
 import { Cotizar } from './cotizar';
 import { Nosotros } from './nosotros';
+import { Manifiesto } from './manifiesto';
 import type { SeoData } from './seo';
 
 // Cada ruta declara su propio título y descripción: `SeoTitleStrategy` los
@@ -30,6 +31,19 @@ export const routes: Routes = [
           'Cuéntenos qué necesita resolver y le respondemos con una propuesta directa, sin ' +
           'formularios eternos ni intermediarios. Respuesta en menos de 24 horas.',
         path: '/cotizar'
+      } satisfies SeoData
+    }
+  },
+  {
+    path: 'manifiesto',
+    component: Manifiesto,
+    title: 'Misión y visión | KunDev',
+    data: {
+      seo: {
+        description:
+          'La misión y la visión de KunDev: acercar desarrollo tecnológico de calidad a ' +
+          'personas, empresas y organizaciones del norte de Chile, con confianza y cercanía.',
+        path: '/manifiesto'
       } satisfies SeoData
     }
   },

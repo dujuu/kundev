@@ -18,9 +18,26 @@
               [class.is-active]="activeFaq() === i"
               (click)="setActiveFaq(i)"
             >
-              <span class="faq-nav-num">{{ item.number }}</span>
+              <span class="faq-nav-mark" aria-hidden="true">
+                <svg viewBox="0 0 120 34">
+                  <path d="M60 20 C54 15 44 11 24 8 C18 7 15 10 20 12 C30 14 44 16 54 20"/>
+                  <path d="M60 20 C66 15 76 11 96 8 C102 7 105 10 100 12 C90 14 76 16 66 20"/>
+                  <path d="M56 20 C57 24 59 25 60 25 C61 25 63 24 64 20 C62 21 58 21 56 20Z"/>
+                </svg>
+              </span>
               <span class="faq-nav-question">{{ item.question }}</span>
             </button>
+
+            <div class="faq-answer" [class.is-open]="activeFaq() === i">
+              <div class="faq-answer-inner">
+                <p>{{ item.answer }}</p>
+                <div class="faq-detail-tags">
+                  @for (tag of item.tags; track tag) {
+                    <span class="faq-tag">{{ tag }}</span>
+                  }
+                </div>
+              </div>
+            </div>
           </li>
         }
       </ul>

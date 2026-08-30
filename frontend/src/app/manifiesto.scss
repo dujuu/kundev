@@ -1,0 +1,457 @@
+/* =============================================================================
+   Manifiesto — misión y visión como una ascensión.
+
+   La página sube: la misión se lee a ras de suelo y la visión en altura. Un
+   riel fijo a la izquierda de cada capítulo marca en qué tramo va la lectura.
+   Toda la animación ligada al desplazamiento es CSS puro y se limita a
+   `opacity` y `transform`, de modo que no dispare repintados caros.
+   ========================================================================== */
+
+/* --- Apertura ------------------------------------------------------------ */
+
+.manifesto-intro {
+  position: relative;
+  overflow: hidden;
+  padding: 12rem 0 5rem;
+}
+
+/* Curvas de nivel del altiplano detrás del enunciado. Se desplazan con el
+   puntero, apenas lo justo para que la apertura no se sienta un papel quieto. */
+.intro-ridge {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 26rem;
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  opacity: 0.9;
+  transform: translate3d(
+    calc(var(--mouse-x, 0) * 26px),
+    calc(var(--mouse-y, 0) * 16px),
+    0
+  );
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-grid,
+.manifesto-intro .container {
+  position: relative;
+}
+
+/* La apertura reparte el ancho: el enunciado a la izquierda y el índice de
+   capítulos a la derecha, de modo que la mitad derecha no quede muerta. */
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 4rem;
+  align-items: end;
+}
+
+.manifesto-title {
+  margin-top: 1.25rem;
+}
+
+.manifesto-lead {
+  max-width: 32ch;
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.intro-index {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.index-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index-entry:hover {
+  opacity: 1;
+  transform: translateX(0.375rem);
+}
+
+.index-entry:nth-child(2) { transition-delay: 60ms; }
+.index-entry:nth-child(3) { transition-delay: 120ms; }
+
+.index-name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.index-gloss {
+  grid-column: 1;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.index-arrow {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 1rem;
+  color: var(--color-text-lighter);
+  transform: translateX(-0.5rem);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+.index-entry:hover .index-arrow {
+  color: var(--color-accent);
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* La línea de vuelo: nace en la apertura y anuncia el primer capítulo. */
+.manifesto-descender {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 4rem;
+  background: linear-gradient(to bottom, transparent, var(--color-accent));
+  transform-origin: top;
+}
+
+/* --- Capítulos ----------------------------------------------------------- */
+
+.chapter {
+  padding: 5rem 0;
+  /* La cabecera es fija: sin este margen el índice deja el título debajo. */
+  scroll-margin-top: 8rem;
+  view-timeline-name: --chapter;
+  view-timeline-axis: block;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.chapter-rail-inner {
+  position: sticky;
+  top: 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.chapter-mark {
+  width: 3.5rem;
+  height: auto;
+  margin-bottom: 0.25rem;
+  fill: var(--color-accent);
+  opacity: 0.85;
+  animation: manifesto-condor-float 7s ease-in-out infinite;
+}
+
+.chapter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Altímetro: la barra se llena mientras el capítulo cruza la pantalla. */
+.chapter-track {
+  position: relative;
+  width: 1px;
+  height: 6rem;
+  margin-top: 0.5rem;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.chapter-track-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: top;
+}
+
+.chapter-body {
+  max-width: 44rem;
+}
+
+/* --- Frase ancla --------------------------------------------------------- */
+
+.chapter-anchor {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.875rem, 4.8vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  /* Cronómetro compartido: cada palabra se engancha a este mismo recorrido y
+     entra en su propio tramo, lo que produce el escalonado. */
+  view-timeline-name: --anchor;
+  view-timeline-axis: block;
+}
+
+.anchor-word {
+  display: inline-block;
+  margin-right: 0.22em;
+}
+
+.anchor-word.is-accent {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.chapter-para {
+  max-width: 38rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.chapter-para:last-child {
+  margin-bottom: 0;
+}
+
+/* Las animaciones ligadas al desplazamiento solo se activan donde el navegador
+   las soporta. Sin soporte, el texto se muestra completo desde el inicio: el
+   HTML prerenderizado queda legible aunque no corra JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .anchor-word {
+      animation: manifesto-word-in linear both;
+      animation-timeline: --anchor;
+      animation-range: cover calc(16% + var(--i, 0) * 2.6%)
+        cover calc(38% + var(--i, 0) * 2.6%);
+    }
+
+    .chapter-track-fill {
+      animation: manifesto-track-climb linear both;
+      animation-timeline: --chapter;
+      animation-range: cover 10% cover 90%;
+    }
+
+    .manifesto-descender {
+      animation: manifesto-track-climb linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+/* --- Banda bisagra ------------------------------------------------------- */
+
+.bridge-band {
+  position: relative;
+  overflow: hidden;
+  /* El margen superior extra es el espacio aéreo del cóndor: sin él, cruza
+     por encima del texto en vez de por sobre la banda. */
+  padding: 9.5rem 0 6rem;
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.bridge-dunes {
+  position: absolute;
+  inset: auto 0 0;
+  width: 106%;
+  height: 60%;
+  left: -3%;
+}
+
+/* Las dos cadenas de dunas se desplazan a distinta velocidad: es lo que da
+   sensación de profundidad al cruzar la banda. */
+.bridge-dunes-far {
+  transform: translate3d(calc(var(--scroll-progress, 0) * -38px), 0, 0);
+}
+
+.bridge-dunes-near {
+  transform: translate3d(calc(var(--scroll-progress, 0) * 54px), 0, 0);
+}
+
+/* El Kuntur cruza la banda de izquierda a derecha ganando altura conforme se
+   avanza: es el único momento de la página donde la marca aparece entera. */
+.bridge-condor {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  width: 5.5rem;
+  height: auto;
+  fill: #fff;
+  opacity: 0.28;
+  transform: translate3d(
+    calc(-7rem + var(--scroll-progress, 0) * 92vw),
+    calc(1.5rem - var(--scroll-progress, 0) * 2.75rem),
+    0
+  );
+}
+
+.bridge-inner {
+  position: relative;
+}
+
+.bridge-label {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.bridge-text {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* --- Pilares ------------------------------------------------------------- */
+
+.pillars-section {
+  padding: 7rem 0;
+  scroll-margin-top: 8rem;
+}
+
+.pillars-lead {
+  max-width: 42ch;
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.pillars-list {
+  margin-top: 3.5rem;
+  list-style: none;
+}
+
+/* Filas editoriales, no tarjetas: una regla fina separa cada pilar y el número
+   se queda en su propia columna, como en un índice impreso. */
+.pillar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 0 3rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Entran escalonados, no los cuatro de golpe. */
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Regla de cobre que recorre la fila al pasar el puntero. */
+.pillar-rule {
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar:hover .pillar-rule {
+  transform: scaleX(1);
+}
+
+.pillar:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pillar:hover {
+  transform: translateX(0.375rem);
+}
+
+
+.pillar-name {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pillar-gloss {
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* --- Adaptación a pantallas angostas ------------------------------------- */
+
+@media (max-width: 768px) {
+  .manifesto-intro {
+    padding: 9rem 0 4rem;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .chapter {
+    padding: 3.5rem 0;
+  }
+
+  /* El riel deja de ser columna y pasa a ser encabezado del capítulo: en
+     móvil no hay ancho para una banda lateral fija. */
+  .chapter-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .chapter-rail-inner {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .chapter-track {
+    width: 4rem;
+    height: 1px;
+    margin-top: 0;
+  }
+
+  .chapter-track-fill {
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .chapter-track-fill {
+        animation-name: manifesto-track-climb-x;
+      }
+    }
+  }
+
+  .pillar {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .pillars-section {
+    padding: 4.5rem 0;
+  }
+}
