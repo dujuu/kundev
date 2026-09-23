@@ -1,10 +1,16 @@
 /* La fotografía es la protagonista: ocupa todo el ancho de la tarjeta, sin
    recuadro ni padding alrededor, como una portada editorial. El texto vive
    en un bloque aparte debajo, no encima ni flotando sobre la imagen. */
+/* `align-self: start` en vez de dejar que la grilla estire la tarjeta: así
+   ninguna tarjeta termina con relleno inerte al final solo para igualar la
+   fila. Con el mismo padding y tipografía en las cuatro, la única variación
+   de alto viene del texto real (p. ej. un nombre a dos líneas), no de un
+   hueco artificial — que es justo lo que se pidió evitar. */
 :host {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-self: start;
   overflow: hidden;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -65,8 +71,11 @@
   fill: var(--color-cream);
 }
 
+/* Un solo bloque de ficha, no tres títulos apilados: el gap entre líneas es
+   deliberadamente chico para que nombre, rol y especialidad se lean como una
+   unidad, y termina justo después de la especialidad, sin relleno. */
 .team-info {
-  padding: 1.375rem 1.5rem 1.625rem;
+  padding: 1.25rem 1.5rem 1.375rem;
   text-align: left;
 }
 
@@ -74,16 +83,17 @@
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
-  margin-bottom: 0.3rem;
+  color: var(--color-text);
 }
 
-/* Acento cobre discreto en vez del { • } repetido en cada tarjeta: marca
-   la identidad de Kundev sin el ruido de cuatro divisores idénticos. */
+/* Acento cobre muy discreto en vez del { • } repetido en cada tarjeta. */
 .team-role {
   position: relative;
-  padding-left: 0.7rem;
-  font-size: 0.9rem;
+  margin-top: 0.2rem;
+  padding-left: 0.65rem;
+  font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.35;
   color: var(--color-text-muted);
 }
 
@@ -91,19 +101,18 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 0.5em;
-  width: 4px;
-  height: 4px;
+  top: 0.55em;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
   background-color: var(--color-accent);
+  opacity: 0.75;
 }
 
 .team-specialty {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
   color: var(--color-text-lighter);
 }
 
