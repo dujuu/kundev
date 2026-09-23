@@ -61,10 +61,13 @@
 /* `auto-fit` en vez de un número fijo de columnas: con tres integrantes se
    reparten en tres, con cuatro en cuatro, y si mañana entra un quinto no hay
    que volver a tocar esto ni queda nadie solo en una fila. */
+/* Gap más chico que el resto del sitio: a 2.5rem el nombre más largo
+   ("Esteban Monsalvez") no entraba en una línea y esa tarjeta quedaba más
+   alta que las otras tres. */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2.5rem;
+  gap: 1rem;
 }
 
 /* Staggered reveal, mismo patrón que .services-grid en landing.scss */

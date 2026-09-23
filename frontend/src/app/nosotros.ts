@@ -44,7 +44,7 @@ export class Nosotros {
       photo: 'team/esteban.webp'
     },
     {
-      name: 'Jose Le Blanc',
+      name: 'José Le Blanc',
       role: 'Co-fundador · Desarrollo',
       specialty: 'Full Stack',
       initials: 'JL',
