@@ -31,29 +31,29 @@ export class Nosotros {
   team: TeamMember[] = [
     {
       name: 'Juan Meneses',
-      role: 'Fundador · Técnica',
-      specialty: 'Backend & Arquitectura',
+      role: 'Fundador · Innovación',
+      specialty: 'Soluciones Digitales',
       initials: 'JM',
       photo: 'team/juan.webp'
     },
     {
       name: 'Esteban Monsalvez',
-      role: 'Co-fundador · Infraestructura',
-      specialty: 'DevOps & Despliegue',
+      role: 'Co-fundador · Comercial',
+      specialty: 'Soluciones Digitales & Web',
       initials: 'EM',
       photo: 'team/esteban.webp'
     },
     {
       name: 'José Le Blanc',
-      role: 'Co-fundador · Desarrollo',
-      specialty: 'Full Stack',
+      role: 'Co-fundador · Tecnología',
+      specialty: 'Arquitectura & Software',
       initials: 'JL',
       photo: 'team/jose.webp'
     },
     {
       name: 'Matías Cáceres',
-      role: 'Co-fundador · Comercial',
-      specialty: 'Marca & Comunicación',
+      role: 'Co-fundador · Operaciones',
+      specialty: 'Gestión & Negocios',
       initials: 'MC',
       photo: 'team/matias.webp'
     }
