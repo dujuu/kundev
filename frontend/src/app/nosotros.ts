@@ -29,9 +29,33 @@ export class Nosotros {
   }
 
   team: TeamMember[] = [
-    { name: 'Juan', role: 'Fundador · Desarrollo', initials: 'JU' },
-    { name: 'Esteban', role: 'Co-fundador · Desarrollo', initials: 'ES' },
-    { name: 'Jose', role: 'Co-fundador · Desarrollo', initials: 'JO' },
-    { name: 'Matías Cáceres', role: 'Co-fundador · Ingeniería Civil Industrial', initials: 'MC' }
+    {
+      name: 'Juan Meneses',
+      role: 'Fundador · Técnica',
+      specialty: 'Backend & Arquitectura',
+      initials: 'JM',
+      photo: 'team/juan.webp'
+    },
+    {
+      name: 'Esteban Monsalvez',
+      role: 'Co-fundador · Infraestructura',
+      specialty: 'DevOps & Despliegue',
+      initials: 'EM',
+      photo: 'team/esteban.webp'
+    },
+    {
+      name: 'Jose Le Blanc',
+      role: 'Co-fundador · Desarrollo',
+      specialty: 'Full Stack',
+      initials: 'JL',
+      photo: 'team/jose.webp'
+    },
+    {
+      name: 'Matías Cáceres',
+      role: 'Co-fundador · Comercial',
+      specialty: 'Marca & Comunicación',
+      initials: 'MC',
+      photo: 'team/matias.webp'
+    }
   ];
 }

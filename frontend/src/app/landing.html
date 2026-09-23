@@ -7,6 +7,7 @@
     <nav class="main-nav">
       <a href="#soluciones">Soluciones</a>
       <a href="#vision">Origen</a>
+      <a routerLink="/nosotros">Nosotros</a>
       <a routerLink="/manifiesto">Manifiesto</a>
       <a href="#contacto" class="btn-primary" appRipple>Iniciar proyecto</a>
     </nav>
@@ -27,6 +28,7 @@
   <nav id="mobile-menu" class="mobile-nav" [class.is-open]="menuOpen()">
     <a href="#soluciones" (click)="closeMenu()">Soluciones</a>
     <a href="#vision" (click)="closeMenu()">Origen</a>
+    <a routerLink="/nosotros" (click)="closeMenu()">Nosotros</a>
     <a routerLink="/manifiesto" (click)="closeMenu()">Manifiesto</a>
     <a href="#contacto" class="btn-primary" (click)="closeMenu()" appRipple>Iniciar proyecto</a>
   </nav>

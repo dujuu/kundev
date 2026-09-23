@@ -1,10 +1,11 @@
+/* La fotografía es la protagonista: ocupa todo el ancho de la tarjeta, sin
+   recuadro ni padding alrededor, como una portada editorial. El texto vive
+   en un bloque aparte debajo, no encima ni flotando sobre la imagen. */
 :host {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 2.5rem 1.75rem 2.25rem;
+  overflow: hidden;
   background-color: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -19,38 +20,36 @@
 }
 
 :host(:hover) {
-  transform: translateY(-4px) scale(1.02);
-  border-color: var(--color-text-lighter);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.04),
     0 20px 48px rgba(120, 70, 30, 0.12);
 }
 
-/* Cuadrado de radio sutil, no círculo: un círculo anuncia un rostro y, mientras
-   no haya fotografías del equipo, se leería como un espacio vacío. Con esta
-   forma el monograma se lee como marca y la sección queda completa. El relleno
-   navy solo se ve en el monograma; cuando exista `photo`, la imagen lo cubre. */
-.team-avatar {
+/* 4:5, proporción de retrato editorial: da presencia a la persona sin
+   estirar la tarjeta a un cuadrado que sobra alrededor de la cara. */
+.team-photo {
   position: relative;
-  width: 128px;
-  height: 128px;
-  border-radius: var(--radius-lg);
+  width: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background-color: var(--color-navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.5rem;
   flex-shrink: 0;
 }
 
-.team-avatar img {
+.team-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* El horizonte va al fondo del cuadrado; el monograma queda por encima. */
+:host(:hover) .team-photo img {
+  transform: scale(1.035);
+}
+
 .team-avatar-scene {
   position: absolute;
   inset: 0;
@@ -58,46 +57,60 @@
   height: 100%;
 }
 
-/* Horizonte de Arica al fondo: es lo que distingue una tarjeta de otra. */
 .team-avatar-horizonte {
   fill: var(--color-navy-light);
 }
 
-/* La figura va delante del horizonte, en píxel-art como el Kuntur del logo:
-   una silueta genérica de banco de imágenes se leería como relleno. */
 .team-avatar-figura {
   fill: var(--color-cream);
 }
 
+.team-info {
+  padding: 1.375rem 1.5rem 1.625rem;
+  text-align: left;
+}
 
 .team-name {
-  font-size: 1.15rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
 }
 
-.team-divider {
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-accent);
-  opacity: 0.65;
-  margin-bottom: 0.6rem;
-}
-
+/* Acento cobre discreto en vez del { • } repetido en cada tarjeta: marca
+   la identidad de Kundev sin el ruido de cuatro divisores idénticos. */
 .team-role {
+  position: relative;
+  padding-left: 0.7rem;
   font-size: 0.9rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-text-muted);
+}
+
+.team-role::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.team-specialty {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-lighter);
 }
 
 .team-links {
   display: flex;
   gap: 0.85rem;
-  margin-top: 1.25rem;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  margin-top: 1rem;
 
   a {
     color: var(--color-text-lighter);
@@ -106,7 +119,6 @@
 
   a:hover {
     color: var(--color-accent);
-    opacity: 1;
   }
 
   svg {
@@ -115,14 +127,12 @@
   }
 }
 
-:host(:hover) .team-links,
-:host(:focus-within) .team-links {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   :host(:hover) {
+    transform: none;
+  }
+
+  :host(:hover) .team-photo img {
     transform: none;
   }
 }

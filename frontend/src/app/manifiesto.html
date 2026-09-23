@@ -8,6 +8,7 @@
     </div>
     <nav class="main-nav">
       <a routerLink="/">Inicio</a>
+      <a routerLink="/nosotros">Nosotros</a>
       <a routerLink="/manifiesto" class="is-active">Manifiesto</a>
       <a routerLink="/cotizar" class="btn-primary">Iniciar proyecto</a>
     </nav>
@@ -27,6 +28,7 @@
 
   <nav id="mobile-menu" class="mobile-nav" [class.is-open]="menuOpen()">
     <a routerLink="/" (click)="closeMenu()">Inicio</a>
+    <a routerLink="/nosotros" (click)="closeMenu()">Nosotros</a>
     <a routerLink="/manifiesto" (click)="closeMenu()">Manifiesto</a>
     <a routerLink="/cotizar" class="btn-primary" (click)="closeMenu()">Iniciar proyecto</a>
   </nav>
