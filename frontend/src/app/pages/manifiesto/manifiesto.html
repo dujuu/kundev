@@ -1,0 +1,104 @@
+<main>
+  <section class="manifesto-intro">
+    <div class="container intro-grid">
+      <div class="intro-main">
+        <h1 class="display-title manifesto-title">Misión y visión</h1>
+        <p class="manifesto-lead">
+          Lo que hacemos hoy y a dónde queremos llegar.
+        </p>
+      </div>
+
+      <nav class="intro-index" aria-label="Capítulos">
+        <a
+          class="index-entry"
+          href="/manifiesto#mision"
+          (click)="scrollToChapter('mision', $event)"
+        >
+          <span class="index-name">Misión</span>
+          <span class="index-gloss">Lo que hacemos cada día</span>
+        </a>
+        <a
+          class="index-entry"
+          href="/manifiesto#vision"
+          (click)="scrollToChapter('vision', $event)"
+        >
+          <span class="index-name">Visión</span>
+          <span class="index-gloss">Hacia dónde vamos</span>
+        </a>
+        <a
+          class="index-entry"
+          href="/manifiesto#pilares"
+          (click)="scrollToChapter('pilares', $event)"
+        >
+          <span class="index-name">Pilares</span>
+          <span class="index-gloss">Sobre qué se sostiene</span>
+        </a>
+      </nav>
+    </div>
+    <span class="manifesto-descender" aria-hidden="true"></span>
+  </section>
+
+  @for (chapter of chapters; track chapter.id) {
+    <section class="chapter" [id]="chapter.id">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <div class="chapter-rail-inner">
+            <svg appKunturMark class="chapter-mark"></svg>
+            <span class="chapter-label">{{ chapter.label }}</span>
+            <span class="chapter-track" aria-hidden="true">
+              <span class="chapter-track-fill"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <h2 class="chapter-anchor scroll-words">
+            @for (word of chapter.anchorWords; track $index; let i = $index) {
+              <span
+                class="scroll-word"
+                [style.--i]="i"
+              >{{ word }}</span>&ngsp;
+            }
+          </h2>
+
+          @for (paragraph of chapter.paragraphs; track paragraph) {
+            <p class="chapter-para">{{ paragraph }}</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if ($first) {
+      <section class="bridge-band" appScrollProgress>
+        <svg appPixelSteps class="bridge-steps"></svg>
+        <svg appKunturMark class="bridge-condor"></svg>
+        <div class="container bridge-inner">
+          <span class="bridge-label">De la misión a la visión</span>
+          <p class="bridge-text">{{ bridge }}</p>
+        </div>
+      </section>
+    }
+  }
+
+  <section id="pilares" class="pillars-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Sobre qué se sostiene</h2>
+        <p class="pillars-lead">
+          Qué significa cada uno en la práctica.
+        </p>
+      </div>
+
+      <ol class="pillars-list">
+        @for (pillar of pillars; track pillar.name; let i = $index) {
+          <li class="pillar" [style.--i]="i">
+            <h3 class="pillar-name">{{ pillar.name }}</h3>
+            <p class="pillar-gloss">{{ pillar.gloss }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <app-cta-section />
+</main>

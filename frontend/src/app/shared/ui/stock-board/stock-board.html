@@ -1,0 +1,24 @@
+<figure class="board">
+  <figcaption class="board-title">Ejemplo con datos ficticios: bodega de una ferretería</figcaption>
+  <ul class="board-list">
+    @for (p of productos; track p.nombre) {
+      <li class="row" [class.is-live]="p.vivo">
+        <span class="row-name">{{ p.nombre }}</span>
+        <span class="row-track" aria-hidden="true">
+          <span class="row-bar" [style.--nivel]="p.nivel"></span>
+          @if (p.vivo) {
+            <span class="row-bar row-bar--low"></span>
+          }
+        </span>
+        @if (p.vivo) {
+          <span class="row-state">
+            <span class="row-ok">En stock</span>
+            <span class="row-low" aria-hidden="true"></span>
+          </span>
+        } @else {
+          <span class="row-state"><span class="row-ok is-static">En stock</span></span>
+        }
+      </li>
+    }
+  </ul>
+</figure>

@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>KUNDEV | Ingeniería de software a medida</title>
+  <title>Sitios web, sistemas y mantenimiento en Arica | KunDev</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KUNDEV desarrolla plataformas web, sistemas de gestión a medida y aplicaciones móviles para pymes, comercios e instituciones de Arica y Parinacota.">
+  <meta name="description" content="KunDev desarrolla sitios web, tiendas online y sistemas a medida para empresas de Arica y de todo Chile, y ofrece planes mensuales de mantenimiento.">
   <link rel="canonical" href="https://kundev.cl/">
 
   <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
@@ -13,21 +13,22 @@
   <meta property="og:site_name" content="KunDev">
   <meta property="og:locale" content="es_CL">
   <meta property="og:url" content="https://kundev.cl/">
-  <meta property="og:title" content="KunDev | Software a medida desde Arica, Chile">
-  <meta property="og:description" content="Plataformas web, sistemas de gestión y aplicaciones móviles a medida para pymes, comercios e instituciones. Trato directo, respuesta en menos de 24h.">
+  <meta property="og:title" content="KunDev | Sitios web, sistemas y mantenimiento desde Arica">
+  <meta property="og:description" content="KunDev desarrolla sitios web, tiendas online y sistemas a medida para empresas de Arica y de todo Chile, y ofrece planes mensuales de mantenimiento.">
   <meta property="og:image" content="https://kundev.cl/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KunDev | Software a medida desde Arica, Chile">
-  <meta name="twitter:description" content="Plataformas web, sistemas de gestión y aplicaciones móviles a medida. Trato directo, respuesta en menos de 24h.">
+  <meta name="twitter:title" content="KunDev | Sitios web, sistemas y mantenimiento desde Arica">
+  <meta name="twitter:description" content="KunDev desarrolla sitios web, tiendas online y sistemas a medida para empresas de Arica y de todo Chile, y ofrece planes mensuales de mantenimiento.">
   <meta name="twitter:image" content="https://kundev.cl/og-image.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Fuentes auto-alojadas (public/fonts): se precargan las dos de la portada. Las reglas @font-face están en styles.scss -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png">
 
   <script type="application/ld+json">
@@ -38,12 +39,14 @@
     "url": "https://kundev.cl/",
     "logo": "https://kundev.cl/logo-kundev-completo.png",
     "image": "https://kundev.cl/og-image.png",
-    "description": "KUNDEV desarrolla plataformas web, sistemas de gestión a medida y aplicaciones móviles para pymes, comercios e instituciones de Arica y Parinacota.",
-    "email": "contacto.kundev@gmail.com",
-    "areaServed": {
-      "@type": "Country",
-      "name": "Chile"
-    },
+    "description": "KunDev desarrolla sitios web, tiendas online y sistemas a medida para empresas de Arica y de todo Chile, y ofrece planes mensuales de mantenimiento.",
+    "email": "contacto@kundev.cl",
+    "telephone": "+56981433178",
+    "slogan": "Tecnología con visión",
+    "areaServed": [
+      { "@type": "City", "name": "Arica" },
+      { "@type": "Country", "name": "Chile" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Arica",
@@ -51,18 +54,27 @@
       "addressCountry": "CL"
     },
     "sameAs": [
+      "https://www.linkedin.com/company/kundev-cl/",
       "https://www.instagram.com/kundev.cl"
     ]
   }
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3B8L0FHGW"></script>
+  <!-- Google Analytics 4: solo en kundev.cl. En el sitio de prueba y en local no se carga,
+       para no mezclar esas visitas con las reales ni dejar cookies ahí.
+       TODO(contenido): falta decidir el consentimiento de cookies (Ley 21.719, vigente desde el
+       1 de diciembre de 2026). -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-F3B8L0FHGW');
+    if (/(^|\.)kundev\.cl$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-F3B8L0FHGW');
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-F3B8L0FHGW';
+      document.head.appendChild(ga);
+    }
   </script>
 </head>
 <body>

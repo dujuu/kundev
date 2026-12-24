@@ -1,0 +1,342 @@
+/* Fondo de la sección (antes en landing.scss, que no llega a este componente). */
+.services-section {
+  position: relative;
+  background-color: var(--color-sand);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* "Qué hacemos". Sin JavaScript: grilla de 2×2 en escritorio y tarjetas deslizables en el
+   celular. Con JavaScript en escritorio (.is-tabs): pestañas y un solo panel a la vista. */
+.services-intro {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+}
+
+.services-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+/* Tarjeta plana (DESIGN.md): borde de 1px, sin sombra. */
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.service h3 {
+  font-size: 1.375rem;
+  margin: 0 0 0.5rem;
+}
+
+.service-lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.service-cta {
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.service-extra {
+  color: var(--color-orange-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.service-extra::after {
+  content: ' →';
+}
+
+.service-extra:hover,
+.service-extra:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Lista de lo que incluye: un punto naranjo por ítem (acento chico, no texto naranjo). */
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.service-list li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+  line-height: 1.5;
+}
+
+.service-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.45rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
+/* --- Pestañas (escritorio, con JavaScript) --- */
+.services-tabs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.services-tab {
+  position: relative;
+  padding: 0.85rem 1.1rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.services-tab::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services-tab:hover {
+  color: var(--color-primary);
+}
+
+.services-tab[aria-selected='true'] {
+  color: var(--color-primary);
+}
+
+.services-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+/* Con cambio automático, la línea de la pestaña activa se llena con el tiempo que falta. */
+.services-tabs.is-auto .services-tab::after {
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
+.services-tabs.is-auto .services-tab[aria-selected='true']::after {
+  transform: scaleX(var(--p, 0));
+}
+
+/* Base gris bajo la pestaña activa para que se lea como barra de avance. */
+.services-tabs.is-auto .services-tab[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.services-pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.15rem;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.services-pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+.services-pause:hover {
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.services-track.is-tabs {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.services-track.is-tabs .service {
+  display: none;
+}
+
+/* Un panel: texto y botones a la izquierda, lo que incluye a la derecha. */
+.services-track.is-tabs .service.is-active {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: start;
+  padding: 2.5rem;
+  animation: service-in 0.25s ease-out;
+}
+
+.services-track.is-tabs .service h3 {
+  font-size: 1.75rem;
+}
+
+@keyframes service-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-track.is-tabs .service.is-active {
+    animation: none;
+  }
+}
+
+/* --- Carrusel (celular) --- */
+.services-dots {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .services-track {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* La pista llega al borde de la pantalla (las tarjetas se ven asomar) y el relleno
+       repite el del .container para que la primera quede alineada con el título. */
+    scroll-padding-inline: 2rem;
+    margin-inline: -2rem;
+    padding: 0 2rem 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .services-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    padding: 1.5rem;
+  }
+
+  .service {
+    gap: 1rem;
+  }
+
+  .service h3 {
+    font-size: 1.25rem;
+  }
+
+  .service-actions {
+    margin-top: 1rem;
+  }
+
+  /* Lista más compacta: así la tarjeta entra casi entera en la pantalla y los puntos
+     del carrusel quedan a la vista. */
+  .service-list li {
+    padding: 0.55rem 0 0.55rem 1.1rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .service-list li::before {
+    top: 1.1rem;
+  }
+
+  .services-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 1rem;
+  }
+
+  /* Área táctil de 44 px; el punto visible es más chico. */
+  .services-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .services-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .services-dot.is-current::before {
+    background: var(--color-orange);
+    transform: scale(1.25);
+  }
+}
+
+@media (max-width: 480px) {
+  .services-track {
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .service-extra {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

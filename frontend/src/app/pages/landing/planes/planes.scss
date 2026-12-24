@@ -1,0 +1,163 @@
+/* Planes y valores: tablas planas, sin tarjetas ni sombras (DESIGN.md). */
+.planes-section {
+  position: relative;
+  background-color: var(--color-sand);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.planes-intro {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+.planes-subtitle {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.planes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  /* `clip` y no `hidden`: respeta el redondeo sin crear contexto de scroll. */
+  overflow: clip;
+  text-align: left;
+  font-size: 0.9375rem;
+
+  thead th {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  tbody th,
+  tbody td {
+    padding: 1rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.planes-name {
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.planes-desc {
+  color: var(--color-text-muted);
+  max-width: 46ch;
+}
+
+.planes-price {
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+
+  small {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+}
+
+.planes-term {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.planes-note {
+  margin-top: 1.25rem;
+  max-width: 62ch;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.planes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.planes-pdf {
+  color: var(--color-orange-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Celular: cada fila pasa a un bloque (nombre y precio arriba, detalle debajo). */
+@media (max-width: 720px) {
+  .planes-table {
+    thead {
+      /* Se oculta a la vista pero se conserva para lectores de pantalla. */
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0;
+      border: 0;
+    }
+
+    .planes-name {
+      grid-column: 1;
+    }
+
+    .planes-price {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: right;
+    }
+
+    .planes-desc,
+    .planes-term {
+      grid-column: 1 / -1;
+    }
+
+    .planes-desc {
+      max-width: none;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .planes-actions .btn-primary {
+    min-height: 44px;
+  }
+
+  .planes-pdf {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,74 @@
+<section id="planes" class="planes-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Planes y valores</h2>
+      <p class="planes-intro">
+        Valores de referencia en pesos chilenos, netos (más IVA) y sujetos a cotización final. Se
+        pagan una sola vez por implementación; el dominio y el hosting van aparte.
+      </p>
+    </div>
+
+    <h3 class="planes-subtitle">Sitios web</h3>
+    <table class="planes-table">
+      <caption class="sr-only">
+        Planes de desarrollo web: descripción, valor inicial desde y plazo estimado
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Qué incluye</th>
+          <th scope="col">Desde</th>
+          <th scope="col">Plazo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of web; track p.nombre) {
+          <tr>
+            <th scope="row" class="planes-name">{{ p.nombre }}</th>
+            <td class="planes-desc">{{ p.descripcion }}</td>
+            <td class="planes-price">{{ pesos(p.desde) }}<small> + IVA</small></td>
+            <td class="planes-term">{{ p.plazo }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3 class="planes-subtitle">Mantenimiento mensual (opcional)</h3>
+    <table class="planes-table planes-table--mensual">
+      <caption class="sr-only">
+        Planes de mantenimiento mensual: servicios y mensualidad desde
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Plan</th>
+          <th scope="col">Qué incluye</th>
+          <th scope="col">Desde, por mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of mensuales; track p.nombre) {
+          <tr>
+            <th scope="row" class="planes-name">{{ p.nombre }}</th>
+            <td class="planes-desc">{{ p.incluye }}</td>
+            <td class="planes-price">{{ pesos(p.desde) }}<small> + IVA</small></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <p class="planes-note">
+      Los sistemas de inventario y a medida se cotizan según su alcance. Los cambios o
+      funcionalidades nuevas se presupuestan por separado.
+    </p>
+
+    <div class="planes-actions">
+      <a routerLink="/cotizar" class="btn-primary">Cotizar</a>
+      <a
+        href="/kundev-catalogo-comercial.pdf"
+        download="KUNDEV-Catalogo-comercial.pdf"
+        class="planes-pdf"
+        >Catálogo completo (PDF)</a
+      >
+    </div>
+  </div>
+</section>

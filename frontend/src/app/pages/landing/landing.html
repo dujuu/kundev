@@ -1,0 +1,193 @@
+<main>
+  <div class="hero-wrapper">
+  <section class="hero">
+    <svg appPixelSteps class="hero-steps"></svg>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-condor-layer">
+          <div class="hero-condor-drift">
+            <svg appKuntur class="hero-condor"></svg>
+          </div>
+        </div>
+        <h1 class="hero-title">{{ heroCopy.title }}</h1>
+        <p class="hero-subtitle">{{ heroCopy.subtitle }}</p>
+        <div class="hero-actions">
+          <a routerLink="/cotizar" class="btn-primary btn-large">{{ heroCopy.primaryCta }}</a>
+          <a href="#soluciones" class="btn-secondary btn-large">Ver qué hacemos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <app-services [hasDemos]="demos.length > 0" />
+
+  <section id="inventario" class="problem-section">
+    <div class="container problem-grid">
+      <div class="problem-head">
+        <h2 class="section-title">Si no sabe qué le queda en bodega, pasan tres cosas</h2>
+        <app-stock-board />
+      </div>
+      <div class="problem-body">
+        <ul class="problem-list">
+          <li>Llega el cliente, no tiene el producto y se va a la competencia.</li>
+          <li>Compra a ojo y deja plata parada en cosas que no rotan.</li>
+          <li>A fin de mes aparecen descuadres y nadie sabe qué pasó.</li>
+        </ul>
+        <p class="problem-close">
+          Un sistema de inventario también sirve en un comercio chico: es dejar de perder plata todos los
+          meses sin darse cuenta. Lo armamos a la altura de lo que necesita su negocio.
+        </p>
+        <a routerLink="/cotizar" [queryParams]="{ necesita: 'sistema-a-medida' }" class="bento-link">Cotizar un sistema de inventario</a>
+      </div>
+    </div>
+  </section>
+
+  @if (demos.length) {
+    <section id="demos" class="demos-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Demos</h2>
+          <p class="demos-lead">
+            Sitios y sistemas de prueba que armamos para mostrar cómo trabajamos. Todavía no son proyectos
+            de clientes.
+          </p>
+        </div>
+        <div class="demos-grid">
+          @for (demo of demos; track demo.id) {
+            <app-demo-card [demo]="demo" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section id="proceso" class="process-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Cómo trabajamos</h2>
+      </div>
+      <div class="process-track">
+        <!-- El trazo naranjo se dibuja con el scroll (process-timeline.ts). Sin JavaScript o con
+             movimiento reducido queda completo. Su viewBox es de 1000 de alto para que `draw`
+             recorra todo el largo de la pista, sea cual sea su alto real. -->
+        <svg class="process-line" viewBox="0 0 2 1000" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="1" y1="0" x2="1" y2="1000"/>
+        </svg>
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="process-dot" aria-hidden="true"></span>
+            <div class="process-text">
+              <span class="process-number" aria-hidden="true">01</span>
+              <h3>Conversamos</h3>
+              <p>Nos cuenta qué necesita y qué quiere lograr. Con eso le enviamos por escrito el alcance, el precio y los plazos. En Arica, podemos reunirnos en persona.</p>
+            </div>
+            <div class="process-visual">
+              <div class="service-visual">
+                <svg viewBox="0 0 240 150" class="service-illustration" aria-hidden="true" appDrawIn appDrawInMargin="0px 0px -40% 0px">
+                  <circle cx="120" cy="75" r="58" class="visual-ring"/>
+                  <rect x="40" y="42" width="90" height="46" rx="8" class="visual-box"/>
+                  <path d="M58,88 L58,102 L76,88Z" class="visual-box"/>
+                  <rect x="120" y="70" width="72" height="38" rx="8" class="visual-box visual-box-accent"/>
+                  <path d="M192,108 L192,120 L177,108Z" class="visual-box visual-box-accent"/>
+                  <line x1="54" y1="58" x2="110" y2="58" class="visual-line-thin"/>
+                  <line x1="54" y1="66" x2="98" y2="66" class="visual-line-thin"/>
+                  <line x1="54" y1="74" x2="106" y2="74" class="visual-line-thin"/>
+                  <line x1="132" y1="84" x2="176" y2="84" class="visual-line-thin"/>
+                  <line x1="132" y1="92" x2="164" y2="92" class="visual-line-thin"/>
+                </svg>
+              </div>
+            </div>
+          </li>
+          <li class="process-step">
+            <span class="process-dot" aria-hidden="true"></span>
+            <div class="process-visual">
+              <div class="service-visual">
+                <svg viewBox="0 0 240 150" class="service-illustration" aria-hidden="true" appDrawIn appDrawInMargin="0px 0px -40% 0px">
+                  <circle cx="120" cy="75" r="58" class="visual-ring"/>
+                  <path d="M50,40 L118,40 L118,60 C130,62 130,88 118,90 L118,110 L50,110 Z" class="visual-box"/>
+                  <path d="M118,40 L186,40 L186,110 L118,110 L118,90 C130,88 130,62 118,60 Z" class="visual-box visual-box-accent"/>
+                </svg>
+              </div>
+            </div>
+            <div class="process-text">
+              <span class="process-number" aria-hidden="true">02</span>
+              <h3>Construimos y revisamos con usted</h3>
+              <p>Diseñamos y programamos, hacemos las revisiones que incluye su plan y probamos todo hasta que usted lo apruebe.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <!-- En el último paso el punto es el cóndor: el proyecto ya vuela. -->
+            <svg appKunturMark class="process-dot process-dot-mark"></svg>
+            <div class="process-text">
+              <span class="process-number" aria-hidden="true">03</span>
+              <h3>Publicamos y seguimos con usted</h3>
+              <p>Lo ponemos en línea, le entregamos los accesos y lo capacitamos. Si quiere, después lo mantenemos con un plan mensual.</p>
+            </div>
+            <div class="process-visual">
+              <div class="service-visual">
+                <svg viewBox="0 0 240 150" class="service-illustration" aria-hidden="true" appDrawIn appDrawInMargin="0px 0px -40% 0px">
+                  <circle cx="120" cy="75" r="58" class="visual-ring"/>
+                  <path d="M46,112 L88,84 L124,98 L176,46" class="visual-flow-line"/>
+                  <circle cx="46" cy="112" r="3" class="visual-node"/>
+                  <circle cx="88" cy="84" r="3" class="visual-node"/>
+                  <circle cx="124" cy="98" r="3" class="visual-node"/>
+                  <circle cx="176" cy="46" r="4.5" class="visual-node visual-node-accent"/>
+                  <circle cx="176" cy="46" r="14" class="visual-pulse-ring"/>
+                  <circle cx="176" cy="46" r="14" class="visual-pulse-ring visual-pulse-ring-2"/>
+                </svg>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <app-planes />
+
+  <section id="vision" class="mission">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="mission-head">
+          <h2 class="display-title mission-title">Desde Arica</h2>
+        </div>
+        <div class="mission-body">
+          <p>KunDev nació en Arica. Queremos que las empresas de la región tengan buen software y que los jóvenes de la zona tengan dónde trabajar en tecnología.</p>
+          <p>Nos inspira el Kuntur, el cóndor andino que sobrevuela el Valle de Azapa y el Morro de Arica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO(contenido): sección #proyectos (2–3 casos reales con imagen, rubro y una línea de resultado) y
+       contadores de la franja regional (proyectos, años, clientes). Se omiten hasta que el equipo entregue
+       datos reales y permiso para publicarlos. -->
+  <section class="region-band">
+    <svg appPixelSteps class="region-band-steps"></svg>
+    <div class="container">
+      <svg appKunturMark class="region-band-mark"></svg>
+      <h2 class="region-band-title">En Arica nos reunimos en persona.</h2>
+      <p class="region-band-text">Si su negocio está en otra región, trabajamos a distancia.</p>
+    </div>
+  </section>
+
+  <section class="landing-team">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Quiénes lo atienden</h2>
+        <p class="landing-team-lead">Cuatro socios con base en Arica. <a routerLink="/nosotros">Conozca al equipo</a></p>
+      </div>
+      <div class="landing-team-grid">
+        @for (member of team; track member.name; let i = $index) {
+          <app-team-member-card [member]="member" [index]="i" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-faq-section />
+
+  <app-cta-section />
+</main>

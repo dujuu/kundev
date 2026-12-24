@@ -1,0 +1,53 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container flex-headers">
+    <a routerLink="/" class="logo-area" aria-label="KunDev, ir al inicio">
+      <svg appKuntur class="logo-image"></svg>
+      <img class="logo-wordmark" src="/logotipo-kundev.webp" width="566" height="96" alt="" />
+    </a>
+
+    <nav class="main-nav" aria-label="Principal" #mainNav>
+      <span class="nav-indicator" aria-hidden="true"></span>
+      @for (link of links; track link.label) {
+        @if (link.fragment; as fragment) {
+          <a
+            [href]="link.path + '#' + fragment"
+            (click)="goToSection(link.path, fragment, $event)"
+            >{{ link.label }}</a
+          >
+        } @else {
+          <a [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{
+            link.label
+          }}</a>
+        }
+      }
+      <a [routerLink]="cta.path" class="btn-primary">{{ cta.label }}</a>
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      [class.is-open]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+      aria-controls="mobile-menu"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-nav" [class.is-open]="menuOpen()" aria-label="Móvil">
+    @for (link of links; track link.label) {
+      @if (link.fragment; as fragment) {
+        <a [href]="link.path + '#' + fragment" (click)="goToSection(link.path, fragment, $event)">{{
+          link.label
+        }}</a>
+      } @else {
+        <a [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{
+          link.label
+        }}</a>
+      }
+    }
+    <a [routerLink]="cta.path" class="btn-primary">{{ cta.label }}</a>
+  </nav>
+</header>
