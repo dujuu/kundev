@@ -2,11 +2,18 @@ import { Component, OnDestroy, PLATFORM_ID, afterNextRender, inject } from '@ang
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import Lenis from 'lenis';
+import { SiteFooter } from './core/layout/site-footer';
+import { SiteHeader } from './core/layout/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet></router-outlet>'
+  imports: [RouterOutlet, SiteHeader, SiteFooter],
+  // La cabecera y el pie se montan una sola vez; cada ruta aporta solo su <main>.
+  template: `
+    <app-site-header />
+    <router-outlet />
+    <app-site-footer />
+  `
 })
 export class App implements OnDestroy {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));

@@ -1,0 +1,37 @@
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+    </div>
+
+    <ul class="faq-list">
+      @for (item of faqs; track item.question; let i = $index) {
+        <li>
+          <button
+            type="button"
+            class="faq-nav-item"
+            [class.is-active]="activeFaq() === i"
+            [attr.aria-expanded]="activeFaq() === i"
+            (click)="setActiveFaq(i)"
+          >
+            <span class="faq-nav-mark" aria-hidden="true">
+              <svg appKunturMark></svg>
+            </span>
+            <span class="faq-nav-question">{{ item.question }}</span>
+          </button>
+
+          <div class="faq-answer" [class.is-open]="activeFaq() === i">
+            <div class="faq-answer-inner">
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <div class="faq-footer-note">
+      <p>¿Tiene otra duda? Escríbanos y le respondemos en menos de 24 horas.</p>
+      <a routerLink="/cotizar" class="faq-aside-link">Hacer una consulta</a>
+    </div>
+  </div>
+</section>

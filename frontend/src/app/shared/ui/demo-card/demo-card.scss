@@ -1,0 +1,95 @@
+/* Tarjeta plana: borde de 1px y sin sombra (DESIGN.md: flat-layered). */
+:host {
+  display: block;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.demo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.demo-image-link {
+  display: block;
+}
+
+/* Marco 16:10 con la página completa dentro. Solo cambia `object-position`: con mouse, al pasar el
+   cursor la página se recorre despacio; se interrumpe y vuelve sola al salir. Sin mouse queda arriba. */
+.demo-frame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.demo-scroll {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: object-position 0.6s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .demo-card:hover .demo-scroll {
+    object-position: 50% 100%;
+    transition-duration: 7s;
+    transition-timing-function: var(--ease-in-out);
+  }
+}
+
+.demo-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+}
+
+.demo-tag {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+}
+
+.demo-solves {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.demo-for {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.demo-link {
+  align-self: flex-start;
+  /* Abajo de la tarjeta, a la misma altura en las dos aunque el texto mida distinto. */
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--color-orange-text);
+  font-weight: 500;
+}

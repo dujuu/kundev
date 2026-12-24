@@ -1,0 +1,23 @@
+<main>
+  <section class="nosotros-intro">
+    <div class="container">
+      <h1 class="section-title">El equipo de KunDev</h1>
+      <p class="nosotros-intro-text">
+        Somos cuatro socios con base en Arica. Hacemos sitios web, tiendas online y sistemas a medida, y los mantenemos. Trabajamos con empresas de la región y de todo Chile.
+      </p>
+      <p class="nosotros-commitment">Respondemos toda consulta en menos de 24 horas.</p>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="container">
+      <!-- Encabezado solo para lectores de pantalla: sin él se salta de h1 a h3 (cada socio). -->
+      <h2 class="sr-only">Los cuatro socios</h2>
+      <div class="team-grid">
+        @for (member of team; track member.name; let i = $index) {
+          <app-team-member-card [member]="member" [index]="i" />
+        }
+      </div>
+    </div>
+  </section>
+</main>

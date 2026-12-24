@@ -1,0 +1,118 @@
+/* Marea Club: marca ficticia. Casi negro, coral eléctrico y menta; sans con acentos monoespaciados. */
+:root{--bg:#0E0F13;--card:#171920;--card2:#1F222B;--line:#2A2E39;--text:#F2F3F5;--mut:#A3A9B6;--coral:#FF5A47;--coral-d:#E64332;--mint:#5EE6B8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.flag{background:#000;color:#C9CDD6;font-size:13px;text-align:center;padding:7px 12px}
+.top{position:sticky;top:0;z-index:20;background:rgba(14,15,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:900;letter-spacing:.14em;text-decoration:none;font-size:18px;margin-right:auto}.logo span{color:var(--coral);margin:0 .15em}
+.logo.small{font-size:15px}
+.nav{display:flex;gap:22px}.nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:14px}.nav a[aria-current=page],.nav a:hover{color:var(--text)}
+.cart-btn{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;font-weight:600;font-size:14px}
+.cart-btn b{background:var(--coral);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+main{min-height:70vh;padding-bottom:72px;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#fff;font:700 15px/1 inherit;font-family:inherit;padding:15px 24px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--coral-d)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--mut)}
+.btn.block{width:100%}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.03em;margin:.2em 0 .25em}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 .4em}
+.mut{color:var(--mut)}
+/* Portada */
+.hero{position:relative;margin:24px 0 0;border-radius:22px;overflow:hidden;min-height:480px;display:grid;align-items:end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,19,.92) 0%,rgba(14,15,19,.6) 50%,rgba(14,15,19,.1) 100%)}
+.hero-in{position:relative;z-index:1;padding:40px;max-width:640px}
+.hero p{color:#D3D7DF;font-size:18px;margin:0 0 24px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.early{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:18px 0 0}
+.early p{margin:0;color:var(--mut)}.early b{color:var(--text)}
+.clock{display:flex;gap:14px}.clock div{text-align:center}.clock span{display:block;font:700 26px/1 ui-monospace,Menlo,monospace}.clock small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:56px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{counter-increment:s;content:"Paso " counter(s);display:block;font:700 12px ui-monospace,Menlo,monospace;color:var(--coral);letter-spacing:.1em;margin-bottom:8px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.sec{margin-top:64px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.link{color:var(--mint);font-weight:700;text-decoration:none}
+/* Cartelera */
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.ev:hover{border-color:#454B59;transform:translateY(-2px)}
+.ev img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.ev-b{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ev-date{font:700 13px ui-monospace,Menlo,monospace;color:var(--coral);letter-spacing:.08em;text-transform:uppercase}
+.ev h3{margin:0;font-size:19px;line-height:1.2}.ev .lu{color:var(--mut);font-size:14px}.ev .from{margin-top:auto;padding-top:10px;font-weight:700}
+/* Evento */
+.back{display:inline-block;margin:26px 0 12px;color:var(--mut);text-decoration:none;font-weight:600}
+.event{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.event > img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%;position:sticky;top:90px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}.meta span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:#D3D7DF}
+.types{display:grid;gap:10px;margin:18px 0}
+.type{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.type.on{border-color:var(--coral)}
+.type b{font-size:17px}.type p{margin:0;color:var(--mut);font-size:14px;grid-column:1}
+.price{font-weight:800;white-space:nowrap}.old{color:var(--mut);text-decoration:line-through;font-weight:500;margin-right:6px;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px;grid-row:1/span 2;grid-column:2;justify-self:end}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
+.qty button:hover{border-color:var(--mut)}.qty output{min-width:18px;text-align:center;font-weight:700}
+.type .pr{grid-column:1}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line);margin-top:8px}
+.sum .total{font-size:24px;font-weight:800}
+.notice{background:rgba(94,230,184,.08);border:1px solid rgba(94,230,184,.35);color:#CFF7E9;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0 0}
+/* Carrito y pago */
+.narrow{max-width:640px}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line b{display:block}.line small{color:var(--mut)}
+.rm{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;text-decoration:underline}
+.form{display:grid;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px}
+.form input:focus{border-color:var(--mint);outline:none}
+.err{color:#FF8A7D;font-size:13px;font-weight:500}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay label{flex-direction:row;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.pay label:has(input:checked){border-color:var(--coral)}
+.pay input{accent-color:var(--coral);width:18px;height:18px;margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+/* Entradas con QR */
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.ticket{background:#fff;color:#111;border-radius:18px;padding:18px;text-align:center;position:relative}
+.ticket.bar{background:#E8FBF4}
+.ticket.used{opacity:.55}
+.ticket h3{margin:0 0 2px;font-size:17px}.ticket small{color:#555;display:block}
+.ticket svg{width:170px;height:170px;margin:12px auto 8px;display:block}
+.ticket .code{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+.ticket .state{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#111;color:#fff}
+.ticket.used .state{background:#888}
+.ticket .redeem{margin-top:10px;background:none;border:1px solid #111;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+.empty{color:var(--mut);padding:40px 0}
+.done{text-align:center;padding-top:40px}
+.done .ticket{max-width:320px;margin:24px auto}
+/* Barra */
+.bar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.bar-grid .type{grid-template-columns:1fr auto}
+select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.foot{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}.foot p{margin:.5em 0 0;max-width:680px}
+.processing{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.processing{animation:none}.ev{transition:none}}
+@media (max-width:900px){
+ .events{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;gap:12px;margin:0 -22px;padding:0 22px 8px;scrollbar-width:none}
+ .events .ev img{aspect-ratio:4/3}
+ .events .ev{flex:0 0 72%;scroll-snap-align:start}
+ .event{grid-template-columns:1fr}.event > img{position:static;aspect-ratio:16/10}
+ .steps{grid-template-columns:1fr}.hero-in{padding:26px}.hero{min-height:440px}
+}
+@media (max-width:600px){
+ /* Sin desenfoque en la cabecera: backdrop-filter haría que el menú fijo se ubique dentro de ella. */
+ .top{backdrop-filter:none;background:var(--bg)}.top-in{gap:12px}.nav{position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:rgba(14,15,19,.97);border-top:1px solid var(--line);padding:10px 0 14px;z-index:30}
+ .cart-btn span{display:none}.cart-btn{padding:6px}
+ main{padding-bottom:110px}.foot{padding-bottom:90px}
+ .pay{grid-template-columns:1fr}.clock span{font-size:22px}
+}

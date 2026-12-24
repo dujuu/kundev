@@ -1,0 +1,314 @@
+:host {
+  display: block;
+}
+
+.cot-main {
+  display: flex;
+  justify-content: center;
+  /* Deja sitio a la cabecera fija del sitio, que flota sobre el contenido. */
+  padding-top: 7.5rem;
+  padding-bottom: 6rem;
+}
+
+.cot-card {
+  position: relative;
+  /* Deja sitio a la cabecera fija cuando se hace scroll hasta la tarjeta. */
+  scroll-margin-top: 6rem;
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* Escena del cóndor */
+.cot-scene {
+  position: relative;
+  height: 150px;
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.cot-condor {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 140px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  animation: cot-float 4.5s ease-in-out infinite;
+}
+
+@keyframes cot-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 8px));
+  }
+}
+
+/* Mientras el cóndor vuela, el de la cabecera "sale" y el formulario se aquieta. */
+.cot-card.is-flying .cot-condor {
+  visibility: hidden;
+}
+
+.cot-form {
+  transition: opacity 0.3s ease;
+}
+
+.cot-form.is-away {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Capa del vuelo. La trayectoria (`.cot-flight`) no se dibuja: solo la usa
+   `createMotionPath`. El cóndor (`.cot-flyer`) parte en la esquina y Anime.js lo
+   lleva al punto de la curva; los márgenes negativos lo centran sobre él. */
+.cot-flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cot-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: auto;
+  margin: -23px 0 0 -48px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cot-card.is-flying .cot-flyer {
+  visibility: visible;
+}
+
+/* Contenido */
+.cot-intro,
+.cot-done {
+  padding: 2rem 2rem 0;
+  text-align: center;
+}
+
+.cot-intro h1,
+.cot-done h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.cot-intro p,
+.cot-done p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 42ch;
+  margin: 0 auto;
+}
+
+.cot-intro .cot-catalog {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.cot-catalog a {
+  color: var(--color-orange-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Objetivo táctil de 44 px en pantallas táctiles. */
+@media (pointer: coarse) {
+  .cot-catalog a {
+    display: inline-block;
+    padding: 0.5rem 0;
+  }
+}
+
+.cot-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem 2rem 2rem;
+}
+
+.cot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cot-field > span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+/* La etiqueta se tiñe de naranjo junto con el borde del campo que tiene el foco. */
+.cot-field:focus-within > span {
+  color: var(--color-orange-text);
+}
+
+.cot-field > span small {
+  color: var(--color-text-lighter);
+  font-weight: 400;
+}
+
+.cot-field input,
+.cot-field select,
+.cot-field textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-sand);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.85rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  resize: vertical;
+}
+
+.cot-field input:hover,
+.cot-field select:hover,
+.cot-field textarea:hover {
+  border-color: #cfcfcc;
+}
+
+.cot-field input:focus,
+.cot-field select:focus,
+.cot-field textarea:focus {
+  outline: none;
+  background: var(--color-bg);
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px rgba(208, 108, 56, 0.12);
+}
+
+.cot-error {
+  color: var(--color-orange-text);
+  font-size: 0.8125rem;
+}
+
+.cot-error--block {
+  margin-top: -0.25rem;
+}
+
+/* honeypot oculto */
+.cot-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cot-btn {
+  align-self: stretch;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--color-navy);
+  border: 1px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease-out,
+    opacity 0.2s ease;
+}
+
+/* Same hover language as .btn-primary elsewhere on the site */
+.cot-btn:hover:not(:disabled) {
+  background: var(--color-navy-light);
+  border-color: var(--color-navy-light);
+  transform: translateY(-1px);
+}
+
+.cot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.cot-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* "Enviando": tres bloques que se encienden en escalera, como se arma el cóndor del
+   logo. Solo `opacity`. Con menos movimiento quedan fijos y a medias. */
+.cot-pixels {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.75em;
+}
+
+.cot-pixels i {
+  display: block;
+  width: 0.25em;
+  background: #fff;
+  animation: cot-pixel 1s steps(1, end) infinite;
+}
+
+.cot-pixels i:nth-child(1) { height: 33%; }
+.cot-pixels i:nth-child(2) { height: 66%; animation-delay: 0.2s; }
+.cot-pixels i:nth-child(3) { height: 100%; animation-delay: 0.4s; }
+
+@keyframes cot-pixel {
+  0% { opacity: 0.25; }
+  30% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cot-pixels i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.cot-btn--ghost {
+  display: inline-block;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  margin-top: 1.25rem;
+}
+
+.cot-done {
+  padding-bottom: 2.5rem;
+}
+
+@media (max-width: 480px) {
+  .cot-form {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  /* Longhand so .cot-done keeps its own padding-bottom */
+  .cot-intro,
+  .cot-done {
+    padding-top: 1.75rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .cot-scene {
+    height: 120px;
+  }
+
+  .cot-condor {
+    width: 120px;
+  }
+}

@@ -1,0 +1,57 @@
+<article class="demo-card">
+  @if (demo().enlace; as enlace) {
+    <!-- La captura también abre la demo; para teclado y lectores basta el enlace "Ver demo". -->
+    <a
+      class="demo-image-link"
+      [href]="enlace"
+      target="_blank"
+      rel="noopener"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      @if (demo().recorrido; as recorrido) {
+        <span class="demo-frame">
+          <img
+            class="demo-scroll"
+            [src]="recorrido.src"
+            [attr.width]="recorrido.width"
+            [attr.height]="recorrido.height"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      } @else {
+        <img
+          class="demo-image"
+          [src]="demo().imagen.src"
+          [attr.width]="demo().imagen.width"
+          [attr.height]="demo().imagen.height"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      }
+    </a>
+  } @else {
+    <img
+      class="demo-image"
+      [src]="demo().imagen.src"
+      [attr.width]="demo().imagen.width"
+      [attr.height]="demo().imagen.height"
+      [alt]="demo().imagen.alt"
+      loading="lazy"
+      decoding="async"
+    />
+  }
+  <div class="demo-body">
+    <!-- La etiqueta es texto, no un icono: así queda claro que no es un proyecto de cliente. -->
+    <span class="demo-tag">Demo</span>
+    <h3>{{ demo().nombre }}</h3>
+    <p class="demo-solves">{{ demo().resuelve }}</p>
+    <p class="demo-for">Para: {{ demo().paraQuien }}</p>
+    @if (demo().enlace; as enlace) {
+      <a class="demo-link" [href]="enlace" target="_blank" rel="noopener">Ver demo</a>
+    }
+  </div>
+</article>

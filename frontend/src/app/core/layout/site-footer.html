@@ -1,0 +1,129 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-area">
+        <svg appKuntur class="footer-logo"></svg>
+        <img
+          class="footer-wordmark"
+          src="/logotipo-kundev.webp"
+          width="566"
+          height="96"
+          alt="KunDev"
+        />
+      </div>
+      <p class="footer-tagline">Tecnología con visión</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Pie de página">
+      <span class="footer-nav-title">Navegación</span>
+      @for (link of links; track link.label) {
+        @if (link.fragment; as fragment) {
+          <a
+            [href]="link.path + '#' + fragment"
+            (click)="sectionScroll.go(link.path, fragment, $event)"
+            >{{ link.label }}</a
+          >
+        } @else {
+          <a [routerLink]="link.path">{{ link.label }}</a>
+        }
+      }
+      <a href="/kundev-catalogo-comercial.pdf" download="KUNDEV-Catalogo-comercial.pdf"
+        >Catálogo comercial (PDF)</a
+      >
+    </nav>
+
+    <div class="footer-contact">
+      <span class="footer-nav-title">Contacto</span>
+      <a
+        class="footer-social"
+        href="https://www.instagram.com/kundev.cl"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+        </svg>
+        &#64;kundev.cl
+      </a>
+      <a
+        class="footer-social"
+        href="https://www.linkedin.com/company/kundev-cl/"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="3"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <path
+            d="M7.5 10v6.5M7.5 7.5v.01M11.5 16.5V13c0-1.4 1-2.3 2.3-2.3 1.2 0 1.9.9 1.9 2.3v3.5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        KunDev en LinkedIn
+      </a>
+      <a class="footer-social" href="tel:+56981433178">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </svg>
+        +56 9 8143 3178
+      </a>
+      <div class="footer-mail">
+        <a class="footer-social" href="mailto:contacto&#64;kundev.cl">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="2"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M4 7l8 6 8-6"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          contacto&#64;kundev.cl
+        </a>
+        <button type="button" class="footer-copy" (click)="copyEmail()">
+          {{ copied() ? 'Copiado' : 'Copiar' }}
+        </button>
+        <span class="sr-only" role="status">{{ copied() ? 'Correo copiado' : '' }}</span>
+      </div>
+      <p>Arica, Chile</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ currentYear }} KunDev.</p>
+    <p>Hecho en Arica.</p>
+  </div>
+</footer>

@@ -1,0 +1,104 @@
+<main class="cot-main container">
+  <div class="cot-card" #card [class.is-flying]="status() === 'flying'">
+    <div class="cot-scene" #scene aria-hidden="true">
+      <svg appKuntur class="cot-condor"></svg>
+    </div>
+
+    <!-- Vuelo de agradecimiento: solo es visible mientras `status` es "flying". -->
+    <svg class="cot-flight" aria-hidden="true">
+      <path #flight fill="none" />
+    </svg>
+    <svg appKuntur #flyer class="cot-flyer"></svg>
+
+    @if (status() === 'success') {
+      <div class="cot-done">
+        <h1>¡Gracias!</h1>
+        <p>Recibimos su solicitud. Le escribiremos a su correo en menos de 24 horas.</p>
+        <a routerLink="/" class="cot-btn cot-btn--ghost">Volver al inicio</a>
+      </div>
+    } @else {
+      <div class="cot-intro">
+        <h1>Cuéntenos su idea</h1>
+        <p>
+          Déjenos su correo y qué necesita. Le respondemos con una propuesta por escrito, sin costo y sin intermediarios.
+        </p>
+        <p class="cot-catalog">
+          ¿Prefiere ver antes los planes y condiciones?
+          <a href="/kundev-catalogo-comercial.pdf" download="KUNDEV-Catalogo-comercial.pdf"
+            >Descargue el catálogo</a
+          >.
+        </p>
+      </div>
+
+      <form class="cot-form" [class.is-away]="status() === 'flying'" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="cot-field">
+          <span>Nombre <small>(opcional)</small></span>
+          <input type="text" formControlName="nombre" autocomplete="name" placeholder="Su nombre o empresa" />
+        </label>
+
+        <label class="cot-field">
+          <span>Correo</span>
+          <input type="email" formControlName="email" autocomplete="email" placeholder="correo@ejemplo.com" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small class="cot-error">Ingrese un correo válido.</small>
+          }
+        </label>
+
+        <label class="cot-field">
+          <span>¿Qué necesita?</span>
+          <select formControlName="necesita">
+            <option value="" disabled>Elija una opción</option>
+            @for (n of necesidades; track n.value) {
+              <option [value]="n.value">{{ n.label }}</option>
+            }
+          </select>
+          @if (form.controls.necesita.touched && form.controls.necesita.invalid) {
+            <small class="cot-error">Elija una opción.</small>
+          }
+        </label>
+
+        <label class="cot-field">
+          <span>Rubro de su negocio <small>(opcional)</small></span>
+          <input type="text" formControlName="rubro" placeholder="Por ejemplo: ferretería, transporte, restaurante" />
+        </label>
+
+        <label class="cot-field">
+          <span>Cuéntenos el detalle</span>
+          <textarea
+            formControlName="idea"
+            rows="5"
+            placeholder="Qué quiere lograr o qué problema quiere resolver..."
+          ></textarea>
+          @if (form.controls.idea.touched && form.controls.idea.invalid) {
+            <small class="cot-error">Cuéntenos un poco más (mínimo 10 caracteres).</small>
+          }
+        </label>
+
+        <input
+          class="cot-hp"
+          type="text"
+          formControlName="botcheck"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        @if (status() === 'error') {
+          <p class="cot-error cot-error--block">
+            No se pudo enviar. Intente de nuevo o escríbanos a
+            <a href="mailto:contacto&#64;kundev.cl">contacto&#64;kundev.cl</a>.
+          </p>
+        }
+
+        <button type="submit" class="cot-btn" [disabled]="status() !== 'idle' && status() !== 'error'">
+          @if (status() === 'sending') {
+            <span class="cot-pixels" aria-hidden="true"><i></i><i></i><i></i></span>
+            Enviando...
+          } @else {
+            Enviar solicitud
+          }
+        </button>
+      </form>
+    }
+  </div>
+</main>

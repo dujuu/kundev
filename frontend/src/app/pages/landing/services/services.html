@@ -1,0 +1,137 @@
+<section
+  id="soluciones"
+  class="services-section"
+  #section
+  (mouseenter)="setHover(true)"
+  (mouseleave)="setHover(false)"
+  (focusin)="onFocusIn()"
+  (focusout)="onFocusOut($event)"
+>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Qué hacemos</h2>
+      <p class="services-intro">
+        Cuatro líneas de trabajo. Puede contratarlas juntas o por separado.
+      </p>
+    </div>
+
+    @if (tabsMode()) {
+      <div class="services-tabs-row">
+        <div
+          class="services-tabs"
+          role="tablist"
+          aria-label="Servicios"
+          #tablist
+          [class.is-auto]="autoplay()"
+          [style.--p]="progress()"
+        >
+          @for (s of services; track s.id; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              class="services-tab"
+              [id]="'tab-' + s.id"
+              [attr.aria-selected]="active() === i"
+              [attr.aria-controls]="'svc-' + s.id"
+              [tabIndex]="active() === i ? 0 : -1"
+              (click)="select(i)"
+              (keydown)="onTabKey($event, i)"
+            >
+              {{ s.tab }}
+            </button>
+          }
+        </div>
+        @if (autoplay()) {
+          <ng-container *ngTemplateOutlet="pauseButton" />
+        }
+      </div>
+    }
+
+    <div
+      class="services-track"
+      #track
+      [class.is-tabs]="tabsMode()"
+      (scroll)="onTrackScroll()"
+      (pointerdown)="stopAutoplay()"
+      (wheel)="stopAutoplay()"
+    >
+      @for (s of services; track s.id; let i = $index) {
+        <div
+          class="service"
+          [id]="'svc-' + s.id"
+          [class.is-active]="active() === i"
+          [attr.role]="tabsMode() ? 'tabpanel' : null"
+          [attr.aria-labelledby]="tabsMode() ? 'tab-' + s.id : null"
+          [attr.tabindex]="tabsMode() ? 0 : null"
+        >
+          <div class="service-main">
+            <h3>{{ s.title }}</h3>
+            <p class="service-lead">{{ s.lead }}</p>
+            <div class="service-actions">
+              <a
+                routerLink="/cotizar"
+                [queryParams]="{ necesita: s.cta.necesita }"
+                class="btn-primary service-cta"
+                >{{ s.cta.label }}</a
+              >
+              @if (s.extra; as extra) {
+                @if (extra.fragment !== 'demos' || hasDemos()) {
+                  <a
+                    class="service-extra"
+                    [href]="'/#' + extra.fragment"
+                    (click)="goToSection(extra.fragment, $event)"
+                    >{{ extra.label }}</a
+                  >
+                }
+              }
+            </div>
+          </div>
+          <ul class="service-list">
+            @for (item of s.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <!-- Puntos del carrusel: solo en el celular (CSS). -->
+    <div class="services-dots">
+      @for (s of services; track s.id; let i = $index) {
+        <button
+          type="button"
+          class="services-dot"
+          [class.is-current]="current() === i"
+          [attr.aria-label]="'Ver ' + s.title"
+          [attr.aria-current]="current() === i ? 'true' : null"
+          (click)="goTo(i)"
+        ></button>
+      }
+      @if (autoplay()) {
+        <ng-container *ngTemplateOutlet="pauseButton" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Botón de pausa del cambio automático (WCAG 2.2.2). -->
+<ng-template #pauseButton>
+  <button
+    type="button"
+    class="services-pause"
+    [attr.aria-label]="paused() ? 'Reanudar el cambio automático' : 'Pausar el cambio automático'"
+    [attr.aria-pressed]="paused()"
+    (click)="togglePause()"
+  >
+    @if (paused()) {
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5 3.5v9l7-4.5z" fill="currentColor" />
+      </svg>
+    } @else {
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="4" y="3.5" width="2.6" height="9" rx="0.6" fill="currentColor" />
+        <rect x="9.4" y="3.5" width="2.6" height="9" rx="0.6" fill="currentColor" />
+      </svg>
+    }
+  </button>
+</ng-template>
