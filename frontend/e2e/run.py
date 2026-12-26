@@ -174,6 +174,42 @@ def prueba_cotizar(b) -> None:
     pg.close()
 
 
+def prueba_demo_tickets(b) -> None:
+    print('\n[demo tickets] un ticket pasa por cliente, coordinación y técnico')
+    for ancho in (1280, 360):
+        ctx = b.new_context(viewport={'width': ancho, 'height': 850})
+        pg = ctx.new_page()
+        errores = []
+        pg.on('pageerror', lambda e: errores.append(str(e)[:100]))
+        ir(pg, 'demos/tickets/', 300)
+
+        def revisar(vista: str) -> None:
+            pg.evaluate(AXE)
+            res = pg.evaluate("axe.run().then(r=>r.violations.map(v=>v.id))")
+            ancho_ok = pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            ok(not res and ancho_ok, f'{ancho}px {vista}: axe y sin desborde' + (f': {res}' if res else ''))
+
+        pg.click('a[href="#/cliente/nuevo"]')
+        revisar('ticket nuevo')
+        pg.fill('[name=asunto]', 'Prueba <b>')
+        pg.fill('[name=detalle]', 'Detalle de prueba')
+        pg.click('#crear .btn')
+        pg.click('a.btn[href^="#/coordinacion/"]')
+        ok(pg.inner_text('#caja h2') == 'Prueba <b>', f'{ancho}px: coordinación ve el ticket y el texto va escapado')
+        revisar('coordinación')
+        pg.select_option('#tec', 'Rodrigo Vega')
+        pg.click('#asignar .btn')
+        pg.click('a.btn[href^="#/tecnico/"]')
+        pg.click('[data-a=empezar]')
+        revisar('técnico')
+        pg.click('[data-a=resolver]')
+        pg.click('a.btn[href^="#/cliente/"]')
+        pg.click('[data-a=cerrar]')
+        ok('Cerrado' in pg.inner_text('.datos'), f'{ancho}px: el cliente confirma y el ticket queda cerrado')
+        ok(not errores, f'{ancho}px: sin errores')
+        ctx.close()
+
+
 def prueba_consola(b) -> None:
     print('\n[consola] sin errores en las 4 rutas')
     for ancho in (1280, 360):
@@ -188,9 +224,47 @@ def prueba_consola(b) -> None:
         pg.close()
 
 
+def prueba_whatsapp(b) -> None:
+    print('\n[WhatsApp] mismo número del pie y del JSON-LD, junto a los botones de cotización y en el pie')
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    for r, minimo in (('', 3), ('cotizar', 2)):
+        ir(pg, r)
+        tel = ''.join(c for c in pg.inner_text('.footer-phone') if c.isdigit())
+        ok(f'"telephone": "+{tel}"' in pg.content(), f'/{r}: el número visible es el del JSON-LD')
+        ok('wa.me/' in pg.get_attribute('.footer-phone', 'href'), f'/{r}: el número del pie abre WhatsApp')
+        urls = pg.eval_on_selector_all('a[href*="wa.me"]', 'l=>l.map(a=>a.href)')
+        ok(len(urls) >= minimo and all(f'wa.me/{tel}?' in u for u in urls), f'/{r}: {len(urls)} enlace(s)')
+    pg.close()
+
+
+def prueba_demo_gestion(b) -> None:
+    print('\n[demo gestión] una venta baja el stock, avisa y aparece en el reporte')
+    for ancho in (1280, 360):
+        ctx = b.new_context(viewport={'width': ancho, 'height': 850})
+        pg = ctx.new_page()
+        errores = []
+        pg.on('pageerror', lambda e: errores.append(str(e)[:100]))
+        ir(pg, 'demos/gestion/', 300)
+        antes = int(pg.inner_text('#alertas').split()[0])
+        for _ in range(3):
+            pg.click('[data-a=agregar][data-id=cemento]')
+        pg.click('[data-a=cobrar]')
+        ok(int(pg.inner_text('#alertas').split()[0]) == antes + 1, f'{ancho}px: el cemento pasa a "reponer"')
+        pg.click('.nav a[data-r=reportes]')
+        ok('$16.470' in pg.inner_text('.barras .hoy'), f'{ancho}px: la venta de hoy suma en el reporte')
+        for vista in ('vender', 'inventario', 'reportes'):
+            pg.click(f'.nav a[data-r={vista}]')
+            pg.evaluate(AXE)
+            res = pg.evaluate("axe.run().then(r=>r.violations.map(v=>v.id))")
+            ancho_ok = pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+            ok(not res and ancho_ok, f'{ancho}px {vista}: axe y sin desborde' + (f': {res}' if res else ''))
+        ok(not errores, f'{ancho}px: sin errores')
+        ctx.close()
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for prueba in (prueba_axe, prueba_sin_js_y_reducido, prueba_teclado, prueba_menu_y_anclas, prueba_servicios, prueba_cotizar, prueba_consola):
+    for prueba in (prueba_axe, prueba_sin_js_y_reducido, prueba_teclado, prueba_menu_y_anclas, prueba_servicios, prueba_cotizar, prueba_whatsapp, prueba_demo_gestion, prueba_demo_tickets, prueba_consola):
         prueba(b)
     b.close()
 

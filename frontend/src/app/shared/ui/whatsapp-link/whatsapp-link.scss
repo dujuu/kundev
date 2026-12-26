@@ -1,0 +1,21 @@
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.whatsapp-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}

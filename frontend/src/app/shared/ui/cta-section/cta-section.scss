@@ -49,6 +49,12 @@
     background-color 0.25s ease;
 }
 
+.cta-whatsapp {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-cream);
+}
+
 .cta-button:hover {
   background-color: var(--color-cream);
   transform: translateY(-2px);

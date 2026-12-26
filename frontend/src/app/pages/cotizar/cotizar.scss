@@ -124,6 +124,11 @@
   text-underline-offset: 2px;
 }
 
+.cot-whatsapp {
+  color: var(--color-orange-text);
+  font-size: 0.875rem;
+}
+
 /* Objetivo táctil de 44 px en pantallas táctiles. */
 @media (pointer: coarse) {
   .cot-catalog a {

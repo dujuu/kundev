@@ -10,6 +10,7 @@ import { CtaSection } from '../../shared/ui/cta-section/cta-section';
 import { TeamMemberCard } from '../../shared/ui/team-member-card/team-member-card';
 import { TEAM } from '../../shared/ui/team-member-card/team-data';
 import { RouterLink } from '@angular/router';
+import { WhatsappLink } from '../../shared/ui/whatsapp-link/whatsapp-link';
 import { FaqSection } from '../../shared/ui/faq-section/faq-section';
 import { DemoCard } from '../../shared/ui/demo-card/demo-card';
 import { DEMOS } from './demos-data';
@@ -37,6 +38,7 @@ interface HeroCopy {
     Services,
     Planes,
     StockBoard,
+    WhatsappLink,
     RouterLink,
   ],
   templateUrl: './landing.html',
@@ -59,7 +61,7 @@ export class Landing {
   readonly demos = DEMOS;
 
   heroCopy: HeroCopy = {
-    title: 'Software a medida, lo que su empresa necesita',
+    title: 'Digitalizamos sus procesos para que su empresa crezca con mayor control',
     subtitle:
       'Hacemos sitios web, tiendas online y sistemas a medida para empresas y emprendimientos, y los mantenemos funcionando. Desde Arica, para todo Chile.',
     primaryCta: 'Cotizar un proyecto',

@@ -15,6 +15,7 @@
         <div class="hero-actions">
           <a routerLink="/cotizar" class="btn-primary btn-large">{{ heroCopy.primaryCta }}</a>
           <a href="#soluciones" class="btn-secondary btn-large">Ver qué hacemos</a>
+          <app-whatsapp-link class="hero-whatsapp" />
         </div>
       </div>
     </div>
@@ -40,6 +41,9 @@
           meses sin darse cuenta. Lo armamos a la altura de lo que necesita su negocio.
         </p>
         <a routerLink="/cotizar" [queryParams]="{ necesita: 'sistema-a-medida' }" class="bento-link">Cotizar un sistema de inventario</a>
+        <p class="problem-demo">
+          <a href="/demos/gestion/" target="_blank" rel="noopener" class="bento-link">Probar una demo de inventario</a>
+        </p>
       </div>
     </div>
   </section>
