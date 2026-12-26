@@ -137,6 +137,21 @@
   gap: 1rem;
 }
 
+/* Junto a los botones pero como enlace de texto: es una alternativa, no un tercer botón. En
+   pantallas angostas pasa a su propia línea. */
+.hero-whatsapp {
+  align-self: center;
+  margin-left: 0.5rem;
+  color: var(--color-navy);
+}
+
+@media (max-width: 700px) {
+  .hero-whatsapp {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
 /* Demos: una tarjeta por fila en móvil y dos en escritorio. Solo existe si hay demos. */
 .demos-section {
   padding: var(--spacing-xl) 0;
@@ -192,6 +207,10 @@
   font-size: 1.25rem;
   line-height: 1.45;
   color: var(--color-primary);
+}
+
+.problem-demo {
+  margin-top: 0.75rem;
 }
 
 .problem-close {

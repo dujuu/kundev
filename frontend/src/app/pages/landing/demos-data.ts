@@ -29,6 +29,34 @@ import type { Demo } from '../../shared/ui/demo-card/demo.model';
  */
 export const DEMOS: Demo[] = [
   {
+    id: 'gestion',
+    nombre: 'Inventario, ventas y reportes',
+    resuelve:
+      'Cada venta descuenta el stock, avisa qué reponer y aparece en el reporte. También muestra qué productos no rotan.',
+    paraQuien: 'Ferreterías, minimarkets y comercios con bodega',
+    imagen: {
+      src: '/demos/gestion.webp',
+      width: 1600,
+      height: 1000,
+      alt: 'Pantalla de venta de una ferretería de ejemplo, con los productos, el stock disponible y el total de la venta',
+    },
+    enlace: '/demos/gestion/',
+  },
+  {
+    id: 'tickets',
+    nombre: 'Tickets de servicio técnico',
+    resuelve:
+      'El cliente avisa, coordinación asigna y el técnico responde. Cada uno ve lo que le toca, con plazos e historial.',
+    paraQuien: 'Servicio técnico, mantención y soporte',
+    imagen: {
+      src: '/demos/tickets.webp',
+      width: 1600,
+      height: 1000,
+      alt: 'Lista de tickets de una empresa de climatización de ejemplo, con el detalle de uno abierto y la opción de asignar técnico',
+    },
+    enlace: '/demos/tickets/',
+  },
+  {
     id: 'restaurante',
     nombre: 'Sitio para un restaurante',
     resuelve:

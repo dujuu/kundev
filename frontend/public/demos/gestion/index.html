@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Doña Tuerca: gestión de ferretería (demo de KunDev)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside class="flag" aria-label="Aviso">Demo de KunDev: ferretería, productos y precios ficticios. No emite boletas y los datos quedan solo en su navegador.</aside>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#/vender">Doña Tuerca</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#/vender" data-r="vender">Vender</a>
+    <a href="#/inventario" data-r="inventario">Inventario <b id="alertas" hidden></b></a>
+    <a href="#/reportes" data-r="reportes">Reportes</a>
+  </nav>
+</div></header>
+<main id="app" class="wrap" tabindex="-1">
+  <noscript><p class="vacio">Esta demo necesita JavaScript para registrar ventas y mover el stock.</p></noscript>
+</main>
+<p id="aviso" class="aviso" role="status"></p>
+<footer class="foot"><div class="wrap">
+  <p>Ferretería ficticia creada por KunDev para mostrar un sistema de inventario y ventas.</p>
+  <p><button type="button" id="reiniciar" class="texto">Volver a los datos iniciales</button>
+  <a href="/cotizar?necesita=sistema-a-medida">Cotizar un sistema como este</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Las demos de esta carpeta usan **marcas, platos, eventos y precios ficticios**. No representan a ningún negocio real.
 
+Las demos `gestion/` (ferretería Doña Tuerca) y `tickets/` (Climas Pingüino) no usan fotografías.
+
 ## Fotografías
 
 Todas las fotos de `restaurante/img/` y `entradas/img/` vienen del archivo de Unsplash publicado entre 2014 y 2016

@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { animate, svg, type Scope } from 'animejs';
 import { Kuntur } from '../../shared/brand/kuntur';
+import { WhatsappLink } from '../../shared/ui/whatsapp-link/whatsapp-link';
 import { useAnimeScope } from '../../shared/motion/anime-scope';
 
 // Access Key de Web3Forms (https://web3forms.com). Es seguro exponerla en el frontend: solo reenvía el
@@ -27,7 +28,7 @@ type SubmitStatus = 'idle' | 'sending' | 'flying' | 'success' | 'error';
 
 @Component({
   selector: 'app-cotizar',
-  imports: [ReactiveFormsModule, RouterLink, Kuntur],
+  imports: [ReactiveFormsModule, RouterLink, Kuntur, WhatsappLink],
   templateUrl: './cotizar.html',
   styleUrl: './cotizar.scss',
 })

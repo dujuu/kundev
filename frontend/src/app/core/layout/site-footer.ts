@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FOOTER_LINKS } from './nav-links';
 import { Kuntur } from '../../shared/brand/kuntur';
+import { whatsappUrl } from '../../shared/ui/whatsapp-link/whatsapp-link';
 import { SectionScroll } from './section-scroll';
 
 /** Pie de página, montado una sola vez en `App`. Sus estilos están en `styles.scss`. */
@@ -13,6 +14,7 @@ import { SectionScroll } from './section-scroll';
 export class SiteFooter {
   protected readonly sectionScroll = inject(SectionScroll);
   protected readonly links = FOOTER_LINKS;
+  protected readonly whatsapp = whatsappUrl();
   protected readonly currentYear = new Date().getFullYear();
 
   /** Muestra "Copiado" 2 s después de copiar el correo. */

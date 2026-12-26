@@ -28,6 +28,7 @@
             >Descargue el catálogo</a
           >.
         </p>
+        <app-whatsapp-link class="cot-whatsapp" label="O escríbanos por WhatsApp" />
       </div>
 
       <form class="cot-form" [class.is-away]="status() === 'flying'" [formGroup]="form" (ngSubmit)="submit()" novalidate>
